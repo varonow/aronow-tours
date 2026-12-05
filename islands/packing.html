@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#046764">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="St Barths">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anguilla &amp; St Barths — Packing</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Your own checklist</div><h1>Packing</h1><p class="sub">Tick things off as they go in the suitcase. Your ticks are saved to your login, so they're there on your phone and iPad.</p></div></header>
+<div class="tabs"><button class="tab" data-l="her">👗 Her list</button><button class="tab" data-l="his">👔 His list</button></div>
+<div class="pack-bar"><div class="track"><div class="fill" id="fill"></div></div><div class="pct" id="pct"></div></div>
+<section class="band band-cream" style="padding-top:10px"><div class="wrap narrow" id="list"></div>
+<div class="wrap narrow"><p class="note">Seven beach days (Jan 31 to Feb 6) and seven dinners: three at Cap Juluca, four in St Barths. We'll add outfits for each night once the plans are set.</p></div></section>
+</main>
+<script type="module">
+import { start, db, esc, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('packing.html');
+if (ctx) {
+const docs = ['🛂', 'Documents and money', [
+  ['passport', 'Passport', 'Needed for both islands'], ['license', "Driver's license"], ['cards', 'Credit cards'],
+  ['cash', 'US cash in small bills', 'For tips'], ['euros', 'A few euros', 'Optional. Dollars and cards work almost everywhere in St Barths']]];
+const tech = ['🔌', 'Phone and tech', [
+  ['charger', 'Phone and charger'], ['adapter', 'European plug adapter', 'St Barths uses European plugs. Anguilla uses US plugs'],
+  ['battery', 'Portable battery'], ['earbuds', 'Earbuds or headphones']]];
+const LISTS = {
+  her: [docs,
+    ['👙', 'Beach and pool', [
+      ['swim', 'Swimsuits: 7', 'One for each beach day'], ['cover', 'Cover-ups: 7', 'One for each beach day'], ['hat', 'Hat'], ['sunglasses', 'Sunglasses'],
+      ['beachbag', 'Beach bag'], ['slides', 'Flip-flops or slides'], ['sunscreen', 'Sunscreen and after-sun']]],
+    ['🌞', 'Daytime', [
+      ['sundress', 'Sundresses and linen sets'], ['tops', 'Shorts, skirts and tops'], ['plane', 'Something comfortable for the plane']]],
+    ['✨', 'Evenings', [
+      ['dinner', 'Dinner outfits: 7', 'Three at Cap Juluca, four in St Barths'], ['sandals', 'Dressy flat or wedge sandals', "St Barths' roads and villa paths are steep"],
+      ['wrap', 'A light wrap or cardigan', 'For breezy evenings'], ['clutch', 'Evening bag'], ['jewelry', 'Costume jewelry']]],
+    ['🎾', 'Active', [
+      ['workout', 'Workout clothes', 'Yoga or beach fitness at Cap Juluca'], ['sneakers', 'Sneakers', 'Cap Juluca has tennis and pickleball courts'], ['tennis', 'Tennis or pickleball outfit']]],
+    ['🧴', 'Toiletries and health', [
+      ['toiletries', 'Everyday toiletries and makeup'], ['meds', 'Medications', 'Keep them in your carry-on'], ['bugs', 'Bug spray', 'For evenings outdoors'],
+      ['hair', 'Hair tools', 'Dual-voltage only for St Barths (220 volts)']]],
+    tech,
+    ['🎁', 'For our hosts', [['gift', 'A hostess gift for Sharon and Michael']]]],
+  his: [docs,
+    ['🩳', 'Beach and pool', [
+      ['trunks', 'Swim trunks: 3 or 4'], ['hat', 'Hat'], ['sunglasses', 'Sunglasses'], ['slides', 'Flip-flops or slides'], ['sunscreen', 'Sunscreen and after-sun']]],
+    ['🌞', 'Daytime', [
+      ['shirts', 'Linen shirts and polos'], ['shorts', 'Shorts'], ['plane', 'Something comfortable for the plane']]],
+    ['✨', 'Evenings', [
+      ['dinner', 'Dinner outfits: 7', 'Linen or cotton trousers and button-downs'], ['loafers', 'Loafers or driving shoes'], ['belt', 'Belt'],
+      ['sweater', 'A light sweater', 'For breezy evenings']]],
+    ['🎾', 'Active', [
+      ['workout', 'Workout clothes'], ['sneakers', 'Sneakers', 'Cap Juluca has tennis and pickleball courts'], ['tennis', 'Tennis or pickleball outfit']]],
+    ['🧴', 'Toiletries and health', [
+      ['toiletries', 'Everyday toiletries'], ['meds', 'Medications', 'Keep them in your carry-on'], ['bugs', 'Bug spray', 'For evenings outdoors'],
+      ['shaver', 'Shaver', 'Dual-voltage, or charged up before St Barths (220 volts)']]],
+    tech],
+};
+const { data } = await db.from('isl_packing').select('item');
+const done = new Set((data || []).map(r => r.item));
+const list = document.getElementById('list'), tabs = document.querySelectorAll('.tab');
+let cur = /^(victoria|barbara)/i.test(ctx.name) ? 'her' : 'his';
+function progress() {
+  const keys = LISTS[cur].flatMap(c => c[2].map(i => cur + ':' + i[0]));
+  const n = keys.filter(k => done.has(k)).length, p = keys.length ? Math.round(n / keys.length * 100) : 0;
+  document.getElementById('fill').style.width = p + '%';
+  document.getElementById('pct').textContent = `${n} of ${keys.length} packed · ${p}%`;
+}
+function render() {
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.l === cur));
+  list.innerHTML = LISTS[cur].map(([ic, title, items]) => `<div class="pack-cat"><h2><span>${ic}</span>${esc(title)}</h2>` +
+    items.map(([k, label, sub]) => { const key = cur + ':' + k;
+      return `<label class="chk"><input type="checkbox" data-k="${key}" ${done.has(key) ? 'checked' : ''}><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</span></label>`; }).join('') + '</div>').join('');
+  progress();
+}
+tabs.forEach(t => t.addEventListener('click', () => { cur = t.dataset.l; render(); }));
+list.addEventListener('change', async e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (e.target.checked) { done.add(k); progress(); const r = await db.from('isl_packing').insert({ email: ctx.email, item: k }); if (r.error && r.error.code !== '23505') { e.target.checked = false; done.delete(k); progress(); } }
+  else { done.delete(k); progress(); const r = await db.from('isl_packing').delete().eq('email', ctx.email).eq('item', k); if (r.error) { e.target.checked = true; done.add(k); progress(); } }
+});
+render();
+}
+</script>
+</body>
+</html>

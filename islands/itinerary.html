@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#046764">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="St Barths">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anguilla &amp; St Barths — Itinerary</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Jan 31 – Feb 7, 2027</div><h1>Itinerary</h1><p class="sub">Tap a day. Plans fill in as they're booked.</p></div></header>
+<div class="daytabs" id="tabs"></div>
+<section class="band-white" style="padding-bottom:40px"><div class="daywrap" id="day"></div></section>
+</main>
+<script type="module">
+import { start, esc, PLACES, DAYS, longDate, dayNum, dow, islandToday, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('itinerary.html');
+if (ctx) {
+  const days = ctx.trip.days || [];
+  const flightIds = new Set((ctx.trip.flights || []).map(f => f.id));
+  const tabs = document.getElementById('tabs'), box = document.getElementById('day');
+  tabs.innerHTML = days.map(d => `<button class="dtab ${d.place === 'stbarths' ? 'sbh' : ''}" data-d="${d.date}">${dow(d.date)}<b>${dayNum(d.date)}</b></button>`).join('');
+  const link = r => !r ? '' : flightIds.has(r) ? `<a class="more" href="flights.html#${esc(r)}">Flight details →</a>` : `<a class="more" href="stays.html#${esc(r)}">About the stay →</a>`;
+  function show(iso) {
+    const d = days.find(x => x.date === iso) || days[0];
+    tabs.querySelectorAll('.dtab').forEach(b => b.classList.toggle('on', b.dataset.d === d.date));
+    const P = PLACES[d.place] || PLACES.both;
+    const ev = (d.events || []).map(e => `<div class="ev"><div class="ev-time">${esc(e.time || '')}</div><div><h3>${esc(e.title)}</h3>${e.detail ? `<p>${esc(e.detail)}</p>` : ''}${link(e.ref)}</div></div>`).join('');
+    box.innerHTML = `<div class="day-head"><div class="where">${P.icon} ${esc(P.label)}</div><h2>${esc(d.title)}</h2><div class="date">${esc(longDate(d.date))}</div>${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</div>
+      ${ev}<div class="ev open-day">${(d.events || []).length ? 'More plans for this day to come.' : 'Plans for this day to come.'}</div>`;
+    history.replaceState(null, '', '#' + d.date);
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('.dtab'); if (b) { show(b.dataset.d); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+  const h = location.hash.slice(1), today = islandToday();
+  show(DAYS.includes(h) ? h : DAYS.includes(today) ? today : DAYS[0]);
+}
+</script>
+</body>
+</html>

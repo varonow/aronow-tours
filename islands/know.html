@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#046764">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="St Barths">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anguilla &amp; St Barths — Good to know</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Before we go</div><h1>Good to know</h1><p class="sub">The practical differences between our two islands, side by side.</p></div></header>
+<section class="band band-white"><div class="wrap">
+  <div class="grid2">
+    <div class="card"><div class="meta">🏝️ Jan 31 – Feb 3</div><h3>Anguilla</h3>
+      <dl class="kv">
+        <dt>Money</dt><dd>Eastern Caribbean dollar, but US dollars and cards are taken everywhere</dd>
+        <dt>Language</dt><dd>English</dd>
+        <dt>Driving</dt><dd>On the <b>left</b></dd>
+        <dt>Plugs</dt><dd>US plugs and 110 volts, same as home</dd>
+        <dt>Time</dt><dd>One hour ahead of New York</dd>
+      </dl></div>
+    <div class="card"><div class="meta">⛵ Feb 3 – Feb 7</div><h3>St Barths</h3>
+      <dl class="kv">
+        <dt>Money</dt><dd>Euro, but US dollars and cards are widely taken</dd>
+        <dt>Language</dt><dd>French, with English spoken almost everywhere</dd>
+        <dt>Driving</dt><dd>On the <b>right</b>, on steep, narrow, winding roads</dd>
+        <dt>Plugs</dt><dd>European two-pin plugs and 220 volts: bring an adapter and dual-voltage hair tools only</dd>
+        <dt>Time</dt><dd>One hour ahead of New York, same as Anguilla</dd>
+      </dl></div>
+  </div>
+</div></section>
+<section class="band band-mint"><div class="wrap narrow">
+  <h2 class="sec-title" style="margin-bottom:16px">A few more things</h2>
+  <div class="strip" style="grid-template-columns:1fr">
+    <div><h3><span>🛂</span>Passports</h3><p>Everyone needs a passport for both islands. We clear in on Anguilla, again in St Barths, and once more coming home.</p></div>
+    <div><h3><span>🛬</span>The hop between islands</h3><p>St Barths' runway is famously short, so only small planes can land there. That's why we hop over on a charter, and our own plane flies us in and out of Anguilla. Small planes can have bag limits, so we'll check with Marielle before packing.</p></div>
+    <div><h3><span>💳</span>Tipping</h3><p>Look at the bill before adding a tip. Restaurants on both islands often include a service charge already.</p></div>
+    <div><h3><span>🛍️</span>Shopping</h3><p>St Barths is duty-free, and Gustavia's harbor streets are lined with boutiques.</p></div>
+    <div><h3><span>☀️</span>The weather</h3><p>Early February is dry season: sunny, breezy, low to mid 80s by day. See the <a href="weather.html">live forecast</a>.</p></div>
+  </div>
+</div></section>
+</main>
+<script type="module">
+import { start, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+await start('know.html');
+</script>
+</body>
+</html>

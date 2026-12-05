@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#046764">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="St Barths">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anguilla &amp; St Barths — Home</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="hero">
+  <img class="hero-logo" src="images/logo.png" alt="Anguilla &amp; St Barths, Jan 31 to Feb 7, 2027">
+  <p class="hero-welcome" id="welcome"></p>
+  <div class="count" id="count"></div>
+  <p class="hero-until">until we leave on Sunday, January 31</p>
+</header>
+
+<section class="band band-white"><div class="wrap">
+  <div class="eyebrow" style="text-align:center">The route</div>
+  <h2 class="sec-title" style="text-align:center;margin-bottom:26px">Two islands, one week</h2>
+  <div class="route">
+    <div class="stop"><div class="dot">✈️</div><b>Home</b><span>Sun Jan 31</span></div>
+    <div class="stop"><div class="dot">🏝️</div><b>Anguilla</b><span>3 nights<br>Cap Juluca</span></div>
+    <div class="stop"><div class="dot">⛵</div><b>St Barths</b><span>4 nights<br>The villa</span></div>
+    <div class="stop"><div class="dot">🏠</div><b>Home</b><span>Sun Feb 7</span></div>
+  </div>
+</div></section>
+
+<section class="band band-mint"><div class="wrap">
+  <div class="eyebrow">Getting there and back</div>
+  <h2 class="sec-title">Flights</h2>
+  <div class="strip" id="flights"></div>
+  <p class="btns"><a class="btn" href="flights.html">✈️ All flight details</a></p>
+</div></section>
+
+<section class="band band-cream"><div class="wrap">
+  <div class="eyebrow">Where we stay</div>
+  <h2 class="sec-title">Home for the week</h2>
+  <div class="strip" id="stays"></div>
+  <p class="btns"><a class="btn" href="stays.html">🏨 More about both stays</a></p>
+</div></section>
+
+<section class="band band-white"><div class="wrap">
+  <div class="eyebrow">Everything for the trip</div>
+  <h2 class="sec-title" style="margin-bottom:20px">Explore</h2>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+</main>
+<script type="module">
+import { start, esc, orTBC, shortDate, FOOTER } from './js/app.js?v=1';
+import { NAV_ITEMS } from './js/nav.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('index.html');
+if (ctx) {
+  const t = ctx.trip;
+  document.getElementById('welcome').textContent = ctx.name ? `Welcome, ${ctx.name}` : 'Welcome';
+
+  const target = new Date('2027-01-31T00:00:00-05:00').getTime();
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = Math.max(0, target - Date.now());
+    document.getElementById('count').innerHTML =
+      `<div><b>${Math.floor(d / 864e5)}</b><span>Days</span></div>` +
+      `<div><b>${pad(Math.floor(d % 864e5 / 36e5))}</b><span>Hours</span></div>` +
+      `<div><b>${pad(Math.floor(d % 36e5 / 6e4))}</b><span>Min</span></div>` +
+      `<div><b>${pad(Math.floor(d % 6e4 / 1e3))}</b><span>Sec</span></div>`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  const icon = f => f.craft === 'N111RZ' ? '🛩️' : '✈️';
+  document.getElementById('flights').innerHTML = (t.flights || []).map(f => `
+    <a href="flights.html#${esc(f.id)}"><h3><span>${icon(f)}</span>${esc(shortDate(f.date))}</h3>
+      <div class="big">${esc(f.from)} → ${esc(f.to)}</div>
+      <div class="sm">${esc(f.craft)} &middot; ${f.dep ? 'departs ' + esc(f.dep) : 'time to be confirmed'}</div>
+      <div class="sm">${f.ref ? 'Reference ' + esc(f.ref) + ' &middot; ' : ''}${esc(f.status)}</div></a>`).join('');
+
+  document.getElementById('stays').innerHTML = (t.stays || []).map(s => {
+    const mine = (s.rooms || []).find(r => r.conf);
+    return `<a href="stays.html#${esc(s.id)}"><h3><span>${s.id === 'villa' ? '🌺' : '🏨'}</span>${esc(shortDate(s.in))} – ${esc(shortDate(s.out))} &middot; ${s.nights} nights</h3>
+      <div class="big">${esc(s.name)}</div><div class="sm">${esc(s.place)}</div>
+      ${mine ? `<div class="sm">Confirmation ${esc(mine.conf)} (${esc(mine.who)})</div>` : ''}</a>`;
+  }).join('');
+
+  document.getElementById('tiles').innerHTML = NAV_ITEMS.filter(n => n.href !== 'index.html').map(n =>
+    `<a class="tile" href="${n.href}"><span class="em">${n.icon}</span><span class="tl">${esc(n.label)}</span><span class="td">${esc(n.desc)}</span></a>`).join('');
+}
+</script>
+</body>
+</html>

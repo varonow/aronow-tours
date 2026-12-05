@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#046764">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="St Barths">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anguilla &amp; St Barths — Weather</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Live forecast</div><h1>The Weather</h1><p class="sub">Cap Juluca and St Barths. AccuWeather forecast, refreshed through the day.</p></div></header>
+<div id="wx"><section class="band band-white"><p class="loading">Checking the skies…</p></section></div>
+</main>
+<script type="module">
+import { start, db, esc, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('weather.html');
+if (ctx) {
+const LOCS = {
+  anguilla: { lat: 18.160, lng: -63.136, label: 'Anguilla', sub: 'Cap Juluca, Maundays Bay' },
+  stbarths: { lat: 17.898, lng: -62.848, label: 'St Barths', sub: 'Gustavia' },
+};
+const TRIP = [
+  ['2027-01-31', 'Sun Jan 31', 'anguilla', 'Fly in, Cap Juluca'],
+  ['2027-02-01', 'Mon Feb 1',  'anguilla', 'Anguilla'],
+  ['2027-02-02', 'Tue Feb 2',  'anguilla', 'Anguilla'],
+  ['2027-02-03', 'Wed Feb 3',  'stbarths', 'Hop to St Barths'],
+  ['2027-02-04', 'Thu Feb 4',  'stbarths', 'St Barths'],
+  ['2027-02-05', 'Fri Feb 5',  'stbarths', 'St Barths'],
+  ['2027-02-06', 'Sat Feb 6',  'stbarths', 'St Barths'],
+  ['2027-02-07', 'Sun Feb 7',  'stbarths', 'Fly home'],
+];
+// Forecast: AccuWeather through the hub's shared "weather" edge function (key kept server-side, cached).
+// Sea temperature and waves come from Open-Meteo's free marine model.
+const F = c => Math.round(c * 9 / 5 + 32);
+const R = n => n == null ? '—' : Math.round(n);
+const icon = n => n <= 2 ? '☀️' : n <= 4 ? '\u{1F324}️' : n <= 6 ? '⛅' : n <= 8 ? '☁️' : n === 11 ? '\u{1F32B}️' : n === 12 || n === 18 ? '\u{1F327}️' : n <= 14 ? '\u{1F326}️' : n <= 17 ? '⛈️' : n <= 29 ? '❄️' : n === 30 ? '\u{1F975}' : n === 32 ? '\u{1F4A8}' : n <= 34 ? '\u{1F319}' : n <= 38 ? '☁️' : n <= 40 ? '\u{1F326}️' : n <= 42 ? '⛈️' : n <= 44 ? '❄️' : '\u{1F324}️';
+const sea = h => h < 0.5 ? 'Calm, easy water' : h < 1 ? 'A light swell' : h < 1.5 ? 'A moderate swell' : 'Rough today';
+const aw = L => db.functions.invoke('weather', { body: { lat: L.lat, lng: L.lng } }).then(r => { if (r.error || !r.data || r.data.error) throw new Error('weather'); return r.data; });
+const marine = L => fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${L.lat}&longitude=${L.lng}&daily=wave_height_max&hourly=sea_surface_temperature&timezone=America%2FAnguilla&forecast_days=2`).then(r => r.json()).catch(() => null);
+const wx = document.getElementById('wx');
+try {
+  const [a, s, ma, ms] = await Promise.all([aw(LOCS.anguilla), aw(LOCS.stbarths), marine(LOCS.anguilla), marine(LOCS.stbarths)]);
+  const data = { anguilla: a, stbarths: s };
+  const byDate = {}; for (const k in data) byDate[k] = Object.fromEntries((data[k].daily || []).map(d => [d.date, d]));
+  const city = k => { const L = LOCS[k], d = data[k], c = d.current || {}, t = (d.daily || [])[0] || {};
+    return `<div class="wx-city"><div class="label">${esc(L.sub)}</div><h3>${esc(L.label)}</h3><div class="ic">${icon(c.icon)}</div><div class="deg">${R(c.tempF)}°</div>
+      <p>${esc(c.text || '')}${c.feelsF != null ? ` &middot; feels like ${R(c.feelsF)}°` : ''}</p>
+      <p>High ${R(t.hiF)}° &middot; Low ${R(t.loF)}° &middot; rain ${t.rain ?? '—'}%</p></div>`; };
+  const seaCell = (m, label) => { if (!m || !m.daily) return `<div><b>—</b>${label}</div>`;
+    const wv = (m.daily.wave_height_max || [])[0]; const st = ((m.hourly || {}).sea_surface_temperature || []).find(x => x != null);
+    return `<div><b>${st != null ? F(st) + '°F' : '—'}</b>${label} sea${wv != null ? `<br>${sea(wv)}` : ''}</div>`; };
+  const row = (label, sub, d) => !d
+    ? `<div class="wx-row far"><div><div class="d">${label}</div><div class="a">${sub}</div></div><div class="c">Too far out</div></div>`
+    : `<div class="wx-row"><div><div class="d">${label}</div><div class="a">${sub}</div></div><div class="c" style="font-size:28px" title="${esc(d.phrase)}">${icon(d.icon)}</div><div class="c"><b>${R(d.hiF)}°</b></div><div class="c">${R(d.loF)}°</div><div class="c">${d.rain ?? '—'}%</div></div>`;
+  const head = `<div class="wx-row head"><div>Day</div><div class="c">Sky</div><div class="c">High</div><div class="c">Low</div><div class="c">Rain</div></div>`;
+  wx.innerHTML = `<section class="band band-white"><div class="wrap"><h2 class="sec-title" style="text-align:center;margin-bottom:18px">Right now</h2><div class="wx-cities">${city('anguilla')}${city('stbarths')}</div></div></section>
+    <section class="band band-mint"><div class="wrap narrow"><h2 class="sec-title" style="text-align:center">The water today</h2><div class="wx-two">${seaCell(ma, 'Anguilla')}${seaCell(ms, 'St Barths')}</div></div></section>
+    <section class="band band-cream"><div class="wrap narrow"><div class="eyebrow">January 31 – February 7</div><h2 class="sec-title">Our week</h2>
+      ${head}${TRIP.map(t => row(t[1], esc(t[3]), byDate[t[2]][t[0]])).join('')}
+      <p class="muted" style="margin-top:14px">Days fill in once they're about two weeks away. Early February is dry season on both islands: usually low to mid 80s by day, low to mid 70s at night, warm water and a steady trade-wind breeze.</p>
+      <p class="muted" style="margin-top:8px;text-align:center">Forecast by <a href="${esc(a.link || 'https://www.accuweather.com')}" target="_blank" rel="noopener">AccuWeather</a></p></div></section>`;
+} catch (e) {
+  wx.innerHTML = `<section class="band band-white"><div class="wrap narrow" style="text-align:center"><p style="font-size:54px">\u{1F324}️</p><p class="lede">The live forecast is not available right now. Please check back soon.</p><p>Early February is dry season on both islands: usually low to mid 80s by day and low to mid 70s at night.</p><p><a href="https://www.accuweather.com" target="_blank" rel="noopener">See the forecast on AccuWeather</a></p></div></section>`;
+}
+}
+</script>
+</body>
+</html>
