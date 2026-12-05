@@ -73,7 +73,7 @@
 </div></div>
 
 <div id="tabDays" class="hpanel active">
-  <div class="callout" style="margin:0 0 26px"><b>How this works.</b> Every outfit you need, in order, with the dress codes and what each day really involves. The weather box on each day shows typical late-December temperatures until the day comes within AccuWeather's two-week forecast, then it switches to the real forecast on its own. <b>Seoul ships home:</b> on the night of Dec 23 the winter clothes go in one box and the Four Seasons ships it home on Dec 24, so from Bangkok on you're travelling light.</div>
+  <div class="callout" style="margin:0 0 26px"><b>How this works.</b> Every outfit you need, in order, with the dress codes and what each day really involves. The weather box on each day shows typical late-December temperatures until the day comes within AccuWeather's two-week forecast, then it switches to the real forecast on its own. <b>Seoul ships home (we'll play it by ear):</b> on the night of Dec 23 the winter clothes go in one bag and the Four Seasons ships it home on Dec 24, so from Bangkok on you're travelling light. If the quote is crazy expensive or it gets complicated, keep the bag and pay for an extra bag on the Dec 27 flight instead.</div>
   <div id="daysOut"></div>
   <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:10px">Forecast by <a href="https://www.accuweather.com" target="_blank" rel="noopener">AccuWeather</a> once each day is within range.</p>
 </div>
@@ -141,14 +141,14 @@ const DAYS = [
      txt:'No posted dress code, but it is a scene and the last night in Seoul, so it is the dressiest of the three Seoul dinners.',
      wm:W('evening shoes, earrings, a blouse and a real touch-up kit after the drumming.','loafers, a fresh shirt, and a blazer if they like.'),
      note:'Nothing to carry home: your mother-of-pearl pieces are delivered to the hotel while you are at dinner.' },
-   { i:'📦', name:'Tonight: Pack the Ship-Home Box', when:'Back at the hotel · the concierge ships it home on Dec 24',
-     txt:'<ul><li><b>Ship home:</b> coats, gloves, hats, scarves, boots, heavy knits, the three Seoul outfits, any evening shoes you will not wear in the tropics, the mother-of-pearl pieces (well wrapped), the K-beauty haul and other Seoul shopping.</li><li><b>Keep out:</b> your warmest sweater, your packable layer, the airplane outfit, and everything for Bangkok and Phuket.</li><li><b>Order room service</b> for about 6:30am. The Sprinter leaves at 7:20.</li></ul>' },
+   { i:'📦', name:'Tonight: Pack the Ship-Home Bag', when:'Back at the hotel · the concierge ships it on Dec 24 · about 5–7 days to the US, so it beats you home',
+     txt:'<ul><li><b>Ship home:</b> coats, gloves, hats, scarves, boots, heavy knits, the three Seoul outfits, any evening shoes you will not wear in the tropics, the mother-of-pearl pieces (well wrapped), the K-beauty haul and other Seoul shopping.</li><li><b>Keep out:</b> your warmest sweater, your packable layer, the airplane outfit, and everything for Bangkok and Phuket.</li><li><b>Can’t ship:</b> aerosols and sprays, or anything with a battery (the concierge’s rule). Those stay in your suitcase.</li><li><b>Plan B:</b> if the shipping quote is crazy expensive or a hassle, keep the bag. The coats come home with you for JFK, and you add an extra bag on the Dec 27 Phuket flight (details on Dec 26).</li><li><b>Order room service</b> for about 6:30am. The Sprinter leaves at 7:20.</li></ul>' },
    ]},
  { n:4, date:'2026-12-24', city:'bangkok', title:'Seoul to Bangkok', d:'Thu Dec 24 · Four Seasons Bangkok',
    wxNote:'Freezing at 7:20am in Seoul · about 90°F when you land in Bangkok',
    o:[
    { i:'✈️', name:'Airplane Outfit', when:'Sprinter 7:20am · Thai Airways 657, Business, about 5½ hours',
-     txt:'No coat now (it shipped), so your warmest sweater does the work, over a light linen or cotton base. You are barely outdoors: lobby to Sprinter, Sprinter to terminal, where the VIP agents meet you. Peel the sweater off on the plane and land already dressed for the heat. Keep sandals or loafers in your carry-on.' },
+     txt:'Leave the coat in the bag (or in the shipment), and let your warmest sweater do the work, over a light linen or cotton base. You are barely outdoors: lobby to Sprinter, Sprinter to terminal, where the VIP agents meet you. Peel the sweater off on the plane and land already dressed for the heat. Keep sandals or loafers in your carry-on.' },
    { i:'🌆', name:'Dinner in Deal: Sirocco', when:'63rd floor, open-air · 7:30pm · a fresh change after the 4:45 check-in',
      txt:'Sirocco enforces smart casual: no athletic wear, no flip-flops, no sleeveless shirts for men, and no backpacks or shopping bags upstairs. It is outdoors and high up, so it is breezy.',
      wm:W('what you would wear out to dinner in Deal, plus a wrap for the breeze.','long trousers, a collared shirt with sleeves, and loafers. Nothing athletic.') },
@@ -173,7 +173,7 @@ const DAYS = [
      txt:'Smart casual. Covered shoes are required indoors, and if it rains they move you inside.',
      wm:W('like a night out to dinner in Deal, and a wrap for the breeze.','long trousers, a collared shirt and loafers.') },
    { i:'📦', name:'Tonight: Pack Before SEEN', when:'The Sprinter leaves at 7:10am',
-     txt:'Ship the Chatuchak finds and any Bangkok shopping home from the Four Seasons. Tomorrow’s flight is Economy, and Thai’s domestic Economy allowance is <b>one checked bag per person, up to 23 kg (about 50 lb)</b>. An extra bag from Bangkok is listed at ฿1,260 (about $38).' },
+     txt:'Ship the Chatuchak finds and any Bangkok shopping home from the Four Seasons. Tomorrow’s flight is Economy, and Thai’s domestic Economy allowance is <b>one checked bag per person, up to 23 kg (about 50 lb)</b>. An extra bag is ฿1,260 (about $38). If you kept the Seoul bag instead of shipping it, this is where you pay for it. Extra bags can be prepaid until 24 hours before the flight: Easy Skies Travel (+1 718 686 0004) can add them, or use Manage My Booking on thaiairways.com with booking code <b>AWEFJ5</b>. Prepaid is non-refundable; the check-in counter also sells them on the day.' },
    ]},
  { n:7, date:'2026-12-27', city:'phuket', title:'Bangkok to Phuket · Arriving at Trisara', d:'Sun Dec 27 · Trisara',
    wxNote:'Hot at both ends · around 80°F at dinner',
@@ -251,7 +251,7 @@ const DAYS = [
    { i:'🎷', name:'Jazz Brunch & Last Swim', when:'Pack and check out at noon · Sunday Jazz Brunch · pool until the 3:30 car',
      txt:'Your dressiest cover-up is the brunch look. Suitcases go to the lobby store at noon, so keep a <b>pool bag</b> with you: swimsuit, cover-up, sunscreen, and your airplane outfit to change into. Ask the butler where you can shower and change before the 3:30 car.' },
    { i:'✈️', name:'Airplane Outfit', when:'VIP departure at Phuket · Emirates First, EK 379 to Dubai, then EK 203 (A380) to JFK',
-     txt:'Soft, comfortable layers and slip-on shoes. Emirates gives you pajamas in First, and the A380 has the shower spa. <b>Your packable layer</b> is in your carry-on for landing at JFK in January, since the coats shipped home from Seoul.' },
+     txt:'Soft, comfortable layers and slip-on shoes. Emirates gives you pajamas in First, and the A380 has the shower spa. <b>Your packable layer</b> is in your carry-on for landing at JFK in January. If you kept the coats instead of shipping them, wear one off the plane. Emirates First allows two bags of up to 32 kg (70 lb) each per person.' },
    ]},
 ];
 
@@ -280,14 +280,14 @@ const LIST = [
    ['1 elephant outfit','Swim trunks, shorts, T-shirt and old sneakers'],
  ]},
  { s:'🧥 Layers', who:'w', items:[
-   ['Coat set','Coat, gloves, hat, scarf · ships home from Seoul'],
+   ['Coat set','Coat, gloves, hat, scarf · ships home from Seoul, or comes along'],
    ['Warm sweater','For the Dec 24 morning · travels with you'],
    ['Cardigan','Seoul swaps and Wat Arun'],
    ['Wrap','Sirocco, Red Rose, SEEN, the gala, Siam Niramit'],
    ['Packable layer','In your carry-on for landing at JFK'],
  ]},
  { s:'🧥 Layers', who:'m', items:[
-   ['Coat set','Coat, gloves, scarf · ships home from Seoul'],
+   ['Coat set','Coat, gloves, scarf · ships home from Seoul, or comes along'],
    ['Warm sweater','For the Dec 24 morning · travels with you'],
    ['Packable layer','In your carry-on for landing at JFK'],
  ]},
@@ -336,7 +336,7 @@ const LIST = [
    ['Pen','For the Korean arrival card on the plane'],
    ['Zip-top bags','Wet swimsuits, the Café del Mar change, carry-on liquids'],
    ['Tide pen','Kimchi day'],
-   ['Packing cubes, one just for Seoul','Makes the ship-home box quick'],
+   ['Packing cubes, one just for Seoul','Makes the ship-home bag quick'],
    ['Hand warmers','Seoul in the 20s°F'],
    ['Compression socks','The two long-haul flights'],
  ]},
