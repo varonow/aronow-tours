@@ -6,8 +6,8 @@ export const NAV_ITEMS = [
   { label: 'Itinerary', desc: 'Day by day, all three cities', href: 'itinerary.html', icon: '\u{1F5D3}\uFE0F' },
   { label: 'Hotels', desc: 'Where we stay each night', href: 'hotels.html', icon: '\u{1F3E8}' },
   { label: 'Boats', desc: 'The long-tail and our four yachts', href: 'boats.html', icon: '\u26F5' },
-  { label: 'What to Wear', desc: 'Cold Seoul to tropical Phuket', href: 'wear.html', icon: '\u{1F9E5}' },
-  { label: 'Things to Know', desc: 'Money \u00b7 manners \u00b7 jet lag', href: 'know.html', icon: '\u{1F4A1}' },
+  { label: 'What to Pack', desc: 'Day by day \u00b7 checklist', href: 'wear.html', icon: '\u{1F9F3}' },
+  { label: 'Tips & FAQs', desc: 'Money \u00b7 tipping \u00b7 manners', href: 'know.html', icon: '\u{1F4A1}' },
   { label: 'Weather', desc: 'Live forecast, all three stops', href: 'weather.html', icon: '\u{1F324}\uFE0F' },
   { label: 'Maps', desc: 'The journey \u00b7 city by city', href: 'maps.html', icon: '\u{1F5FA}\uFE0F' },
 ];

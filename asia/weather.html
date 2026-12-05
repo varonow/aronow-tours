@@ -30,7 +30,7 @@
 
 <script type="module">
   import { requireAuth, getCurrentUser, signOut, db } from './js/supabase.js';
-  import { renderNav } from './js/nav.js?v=4';
+  import { renderNav } from './js/nav.js?v=5';
 
   await requireAuth();
   renderNav('weather.html');
@@ -42,19 +42,19 @@ const LOCS = {
   phuket:  { lat:8.0060,  lng:98.2760,  tz:'Asia/Bangkok', label:'Phuket',  sub:'Trisara \u00b7 Layan', icon:'\uD83C\uDFDD' },
 };
 const TRIP_DAYS = [
-  { date:'2026-12-21', label:'Mon Dec 21', city:'seoul',   activity:'Arrive \u00b7 spa \u00b7 Seoul Sky' },
-  { date:'2026-12-22', label:'Tue Dec 22', city:'seoul',   activity:'T.um \u00b7 hanbok \u00b7 shopping' },
-  { date:'2026-12-23', label:'Wed Dec 23', city:'seoul',   activity:'Kimchi \u00b7 drumming \u00b7 Samsung' },
+  { date:'2026-12-21', label:'Mon Dec 21', city:'seoul',   activity:'Arrive \u00b7 spa \u00b7 tea ceremony' },
+  { date:'2026-12-22', label:'Tue Dec 22', city:'seoul',   activity:'Kimchi \u00b7 hanbok \u00b7 Cheongdam' },
+  { date:'2026-12-23', label:'Wed Dec 23', city:'seoul',   activity:'Mother-of-pearl \u00b7 robots \u00b7 drums' },
   { date:'2026-12-24', label:'Thu Dec 24', city:'bangkok', activity:'Fly to Bangkok \u00b7 Sirocco' },
   { date:'2026-12-25', label:'Fri Dec 25', city:'bangkok', activity:'Wat Arun \u00b7 tuk-tuks \u00b7 Chinatown' },
-  { date:'2026-12-26', label:'Sat Dec 26', city:'bangkok', activity:'Chatuchak \u00b7 canals \u00b7 river night' },
+  { date:'2026-12-26', label:'Sat Dec 26', city:'bangkok', activity:'Canals \u00b7 Chatuchak \u00b7 SEEN' },
   { date:'2026-12-27', label:'Sun Dec 27', city:'phuket',  activity:'Fly to Phuket \u00b7 arrive Trisara' },
-  { date:'2026-12-28', label:'Mon Dec 28', city:'phuket',  activity:'Phang Nga Bay boat day \u26F5' },
+  { date:'2026-12-28', label:'Mon Dec 28', city:'phuket',  activity:'Phang Nga Bay \u26F5 \u00b7 Fatboy Slim' },
   { date:'2026-12-29', label:'Tue Dec 29', city:'phuket',  activity:'Elephants \u00b7 Three Monkeys' },
   { date:'2026-12-30', label:'Wed Dec 30', city:'phuket',  activity:'Racha catamaran \u00b7 Catch \u26F5' },
   { date:'2026-12-31', label:'Thu Dec 31 \uD83C\uDF86', city:'phuket', activity:'Fishing \u00b7 NYE Gala on The Deck' },
   { date:'2027-01-01', label:'Fri Jan 1',  city:'phuket',  activity:'Phi Phi \u00b7 Monkey Island \u26F5' },
-  { date:'2027-01-02', label:'Sat Jan 2',  city:'phuket',  activity:'Rest day \u00b7 spa \u00b7 Caf\u00e9 del Mar' },
+  { date:'2027-01-02', label:'Sat Jan 2',  city:'phuket',  activity:'Rest day \u00b7 spa \u00b7 Carpe Diem' },
   { date:'2027-01-03', label:'Sun Jan 3',  city:'phuket',  activity:'Last swim \u00b7 fly home' },
 ];
 // Forecast: AccuWeather, through the hub's shared "weather" edge function (key kept server-side, cached).

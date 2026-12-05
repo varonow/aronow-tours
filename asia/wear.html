@@ -10,41 +10,440 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Asia Adventure">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Asia Adventure — What to Wear</title>
+<title>Asia Adventure — What to Pack</title>
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="stylesheet" href="css/style.css?v=6">
+<style>
+.pk-intro{max-width:880px;margin:0 auto;padding:30px 24px 0}
+.pk-day{background:var(--paper);border-radius:14px;box-shadow:var(--shadow);margin:0 0 26px;overflow:hidden}
+.pk-dh{display:flex;align-items:center;gap:16px;padding:20px 26px;background:linear-gradient(135deg,var(--navy),var(--navy-2));flex-wrap:wrap}
+.pk-dn{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold-2);line-height:1;min-width:52px;text-align:center}
+.pk-dt{flex:1;min-width:200px}
+.pk-dt .t{font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--sand);line-height:1.2}
+.pk-dt .d{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-top:4px}
+.pk-wx{background:rgba(255,255,255,.08);border:1px solid rgba(216,189,128,.35);border-radius:10px;padding:8px 14px;color:var(--sand);font-size:15px;line-height:1.45;text-align:right}
+.pk-wx b{color:#fff;font-size:17px}
+.pk-wx .src{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-2);margin-top:2px}
+.pk-body{padding:8px 26px 18px}
+.pk-o{padding:18px 0;border-bottom:1px solid var(--sand-dark)}
+.pk-o:last-child{border-bottom:none}
+.pk-on{display:flex;align-items:center;gap:12px;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--navy);font-weight:700}
+.pk-on .i{font-size:26px;width:34px;text-align:center;flex-shrink:0}
+.pk-when{font-size:14px;color:var(--gold-ink);font-weight:700;margin:6px 0 8px 46px;line-height:1.5}
+.pk-txt{margin-left:46px;font-size:16.5px;line-height:1.7;color:var(--text)}
+.pk-txt ul{margin:6px 0 6px 20px}
+.pk-txt li{margin:3px 0}
+.pk-wm{margin:10px 0 0 46px;display:grid;gap:8px}
+.pk-wm div{background:var(--sand);border-radius:8px;padding:9px 14px;font-size:16px;line-height:1.6}
+.pk-wm b{color:var(--navy)}
+.pk-note{margin:10px 0 0 46px;background:linear-gradient(135deg,#FBF5E6,#FFFDF8);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15.5px;line-height:1.6;color:var(--navy)}
+/* checklist */
+.cl-who{display:flex;justify-content:center;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.cl-who button{font-family:'Lato',sans-serif;font-size:16px;font-weight:700;padding:11px 22px;border-radius:10px;border:2px solid var(--gold);background:var(--paper);color:var(--navy);cursor:pointer}
+.cl-who button.on{background:var(--navy);border-color:var(--navy);color:var(--sand)}
+.cl-sec{background:var(--paper);border-radius:14px;box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}
+.cl-sh{display:flex;align-items:center;gap:12px;padding:16px 22px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--sand);font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem}
+.cl-sh .n{margin-left:auto;font-family:'Lato',sans-serif;font-style:normal;font-size:13px;letter-spacing:1px;color:var(--gold-2);font-weight:700}
+.cl-it{display:flex;gap:14px;align-items:flex-start;padding:14px 22px;border-bottom:1px solid var(--sand-dark);cursor:pointer;font-size:17px;line-height:1.55}
+.cl-it:last-child{border-bottom:none}
+.cl-it input{width:26px;height:26px;flex-shrink:0;margin-top:1px;accent-color:#2E6B3F;cursor:pointer}
+.cl-it .lb b{color:var(--navy)}
+.cl-it .lb .s{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.cl-it.done .lb{opacity:.55;text-decoration:line-through}
+.cl-bar{position:sticky;bottom:0;z-index:700;background:var(--navy);color:var(--sand);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:14px;box-shadow:0 -4px 18px rgba(12,26,46,.3)}
+.cl-bar.show{display:flex}
+.cl-bar .tr{flex:1;height:12px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden}
+.cl-bar .fl{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));width:0;transition:width .3s}
+.cl-bar .pc{font-weight:700;font-size:17px;min-width:120px;text-align:right}
+.cl-reset{display:block;margin:6px auto 0;background:none;border:none;color:var(--muted);font-size:14px;text-decoration:underline;cursor:pointer}
+@media(max-width:640px){.pk-body{padding:4px 16px 14px}.pk-dh{padding:16px 18px}.pk-when,.pk-txt,.pk-wm,.pk-note{margin-left:0}.pk-wx{text-align:left;width:100%}.cl-it{padding:13px 16px}}
+</style>
 </head>
 <body>
 
 <header class="itin-header">
   <div class="sec-eyebrow">Packing, Solved</div>
-  <h1>What to <em>Wear</em></h1>
-  <div class="sub">One suitcase · two seasons · four boats · one gala</div>
+  <h1>What to <em>Pack</em></h1>
+  <div class="sub">Day by day · then the checklist</div>
 </header>
-<div class="info-wrap">
-<div class="callout" style="margin:0 0 26px"><b>The suitcase math.</b> Two seasons, one suitcase — solved: pack Seoul's winter layer as ONE warm system (coat, gloves, hat) and we ship the winter clothes home from Seoul before flying to Bangkok. From Dec 24 on, it's tropics only.</div>
 
-<div class="city-card"><div class="cc-head"><span class="ci">🧥</span><div><div class="cn">Seoul</div><div class="cd">Dec 21 – 24 · dress warm, dress well</div></div></div>
-<div class="cc-body"><div class="check-list"><div class="check"><span class="ci2">🧥</span><span><b>One real winter coat</b> plus gloves, hat and a scarf — it's in the 20s at night, and it all ships home Dec 24.</span></div><div class="check"><span class="ci2">👕</span><span><b>Layers</b> — sweaters over shirts; every interior is warmly heated, so you'll be peeling.</span></div><div class="check"><span class="ci2">👞</span><span><b>Comfortable shoes with grip</b> — short walks between cars and doors, possibly on a dusting of snow.</span></div><div class="check"><span class="ci2">👗</span><span><b>Two dressy dinners, zero hotel stops</b> — Schedule Cheongdam (Dec 22) and People the Terrace (Dec 23) are stylish rooms, and BOTH nights you go straight to dinner — from shopping and Le Chamber on the 22nd, from the drumming in Nowon on the 23rd. So these aren't change-at-the-hotel looks: each day's outfit has to finish dinner-worthy, with the evening shoes, earrings and lipstick riding in a small bag in the car.</span></div><div class="check"><span class="ci2">👘</span><span><b>Hanbok day (Dec 22)</b> — they dress you in silk for the portraits; wear simple base layers that morning.</span></div><div class="check"><span class="ci2">🥬</span><span><b>Craft mornings (Dec 22 &amp; 23)</b> — the kimchi class and the mother-of-pearl workshop are both hands-on: washable layers, sleeves that roll up, nothing you'd cry over. Aprons are provided, but chili paste and lacquer don't forgive.</span></div><div class="check"><span class="ci2">👠</span><span><b>The car is the dressing room</b> — on the 22nd the Sprinter runs the shopping bags home while you swap shoes on the way to Le Chamber; on the 23rd the glide down from Nowon is your moment to change gears. Pick day looks that dress up, not day looks that need rescuing.</span></div><div class="check"><span class="ci2">🕹</span><span><b>Legend Heroes (Dec 22)</b> — sneakers for Marshall &amp; Teddy; two hours of virtual sports is more of a workout than it sounds.</span></div><div class="check"><span class="ci2">🧖</span><span><b>Spa day (Day 1)</b> — the hotel provides everything; arrive in whatever's comfortable off the plane.</span></div></div></div></div>
+<div class="hotel-tabs-wrap"><div class="hotel-tabs">
+  <button class="hotel-tab active" data-p="tabDays" onclick="showTab('tabDays',this)"><div class="ht-city">🗓 Tab 1</div><div class="ht-name">Day by Day</div></button>
+  <button class="hotel-tab" data-p="tabList" onclick="showTab('tabList',this)"><div class="ht-city">✅ Tab 2</div><div class="ht-name">Checklist</div></button>
+</div></div>
 
-<div class="city-card"><div class="cc-head"><span class="ci">🌴</span><div><div class="cn">Bangkok</div><div class="cd">Dec 24 – 27 · light, breathable, one smart night</div></div></div>
-<div class="cc-body"><div class="check-list"><div class="check"><span class="ci2">👕</span><span><b>Lightest fabrics you own</b> — linen and cotton; upper 80s and sunny every day.</span></div><div class="check"><span class="ci2">🛕</span><span><b>Temple morning (Dec 25)</b> — shoulders and knees covered at Wat Arun; a light shawl works.</span></div><div class="check"><span class="ci2">👞</span><span><b>Real walking shoes</b> — Chatuchak and Chinatown are miles on your feet; sandals for the rest.</span></div><div class="check"><span class="ci2">🍸</span><span><b>Sirocco night (Dec 24)</b> — smart dress enforced on the rooftop: no shorts, no sandals for the men.</span></div><div class="check"><span class="ci2">🧢</span><span><b>Hat and sunglasses</b> — the flower-market-to-Chinatown tuk-tuk night is warm; day sun is strong.</span></div></div></div></div>
-
-<div class="city-card"><div class="cc-head"><span class="ci">🐚</span><div><div class="cn">Phuket</div><div class="cd">Dec 27 – Jan 3 · resort life + one gala</div></div></div>
-<div class="cc-body"><div class="check-list"><div class="check"><span class="ci2">🏊</span><span><b>More swimwear than you think</b> — villa pool plus four boat days; suits never quite dry by morning.</span></div><div class="check"><span class="ci2">⛵</span><span><b>Boat-day kit</b> — cover-up, non-slip footing (barefoot works aboard), sun shirt, hat that ties, dry bag for phones.</span></div><div class="check"><span class="ci2">🧴</span><span><b>Serious sunscreen</b> — reef-safe for the lagoons; the Andaman sun is no joke even in 'winter.'</span></div><div class="check"><span class="ci2">👗</span><span><b>Beach-club evenings</b> — Catch and Café del Mar are chic-casual: linen, flowy, barefoot-adjacent.</span></div><div class="check"><span class="ci2">💎</span><span><b>New Year's Eve — 'Jewel Elegance in the Garden'</b> — THE dress-up night of the trip. Bring the good jewelry and something spectacular; the men in elegant tropical formal.</span></div><div class="check"><span class="ci2">🐘</span><span><b>Elephant morning (Dec 29)</b> — clothes that can get muddy and wet, water shoes, and a full change for after.</span></div><div class="check"><span class="ci2">🌿</span><span><b>Three Monkeys dinner (Dec 29)</b> — a jungle hillside at night: closed shoes or sandals with straps, one light layer, and this is the evening the insect repellent earns its place in the bag.</span></div><div class="check"><span class="ci2">🐒</span><span><b>Monkey Island (Jan 1)</b> — nothing grabbable: hat tied on, sunglasses stowed or strapped, phones in zip pockets. The monkeys are faster than you.</span></div></div></div></div>
+<div id="tabDays" class="hpanel active">
+  <div class="callout" style="margin:0 0 26px"><b>How this works.</b> Every outfit you need, in order, with the dress codes and what each day really involves. The weather box on each day shows typical late-December temperatures until the day comes within AccuWeather's two-week forecast, then it switches to the real forecast on its own. <b>Seoul ships home:</b> on the night of Dec 23 the winter clothes go in one box and the Four Seasons ships it home on Dec 24, so from Bangkok on you're travelling light.</div>
+  <div id="daysOut"></div>
+  <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:10px">Forecast by <a href="https://www.accuweather.com" target="_blank" rel="noopener">AccuWeather</a> once each day is within range.</p>
 </div>
+
+<div id="tabList" class="hpanel">
+  <div class="callout" style="margin:0 0 22px"><b>Your own list.</b> Tick things off as they go in the suitcase. Your ticks are saved on this phone or computer, so check off on the same device you pack with.</div>
+  <div class="cl-who" id="whoBtns">
+    <button data-w="w" onclick="setWho('w')">👗 Women's list</button>
+    <button data-w="m" onclick="setWho('m')">👔 Men's list</button>
+  </div>
+  <div id="listOut"></div>
+  <button class="cl-reset" onclick="resetList()">Clear all my ticks</button>
+</div>
+<div class="cl-bar" id="clBar"><span>🧳 Packed</span><div class="tr"><div class="fl" id="clFill"></div></div><span class="pc" id="clPct">0%</span></div>
+
 <footer><div class="f-script">one unforgettable trip</div>
   ASIA ADVENTURE &nbsp;&middot;&nbsp; SEOUL &middot; BANGKOK &middot; PHUKET &nbsp;&middot;&nbsp; DEC 2026</footer>
 
 <script type="module">
-  import { requireAuth, getCurrentUser, signOut } from './js/supabase.js';
-  import { renderNav } from './js/nav.js?v=4';
+import { requireAuth, getCurrentUser, signOut, db } from './js/supabase.js';
+import { renderNav } from './js/nav.js?v=5';
 
-  await requireAuth();
-  renderNav('wear.html');
+await requireAuth();
+renderNav('wear.html');
 
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* ---------- weather ---------- */
+const LOCS = {
+  seoul:   { lat:37.5665, lng:126.9780, label:'Seoul',   hi:37, lo:22 },
+  bangkok: { lat:13.7563, lng:100.5018, label:'Bangkok', hi:90, lo:72 },
+  phuket:  { lat:8.0060,  lng:98.2760,  label:'Phuket',  hi:89, lo:76 },
+};
 
+/* ---------- the 14 days ---------- */
+const W = (w,m) => ({w,m});
+const DAYS = [
+ { n:1, date:'2026-12-21', city:'seoul', title:'Fly & Land in Seoul', d:'Sat Dec 19 – Mon Dec 21 · Four Seasons Seoul',
+   wxNote:'Below freezing when you land at 4:40am',
+   o:[
+   { i:'✈️', name:'Airplane Outfit', when:'Korean Air 0086 · JFK 11:00pm Saturday, after Shabbat · Business · about 15½ hours',
+     txt:'Soft layers and slip-on shoes, since feet swell on a long flight. You land at 4:40am into a Seoul winter and walk straight out to the Sprinter, so wear your coat or carry it on. Gloves and a scarf go in your carry-on, not your checked bag.' },
+   { i:'🧥', name:'NYC-Winter Outfit, Day into Night', when:'Market Kitchen breakfast · Signiel Retreat Spa · The Lounge, 79th floor · Lotte World Mall · Heesum tea ceremony · Akira Back · Charles H.',
+     txt:'One outfit from 10:00 until bedtime. It comes off and goes back on easily at the spa (robes and a shower are provided), stays smart for a window table at The Lounge, and is comfortable for an hour of strolling the mall. Wear the full winter kit (coat, gloves, hat, scarf) for the cold dashes between car and door. <b>At the 6:40 stop at the hotel:</b> coat off, evening shoes on, and swap the cardigan for a blouse if you like. Dinner is downstairs, about 35 minutes later.',
+     wm:W('knit or cashmere layers, trousers or a sweater dress with tights, and winter boots that come off easily.','a sweater over a collared shirt, chinos or wool trousers, and leather sneakers or loafers. Akira Back requires long pants and closed-toe shoes.'),
+     note:'Charles H. (the nightcap) posts a dress code: no sportswear, sandals, flip-flops or slippers. This outfit already passes.' },
+   ]},
+ { n:2, date:'2026-12-22', city:'seoul', title:'Kimchi, Silk & a Secret Bar', d:'Tue Dec 22 · Bukchon · Jamsil · Cheongdam',
+   wxNote:'You leave at 9:30am and are out until about 11pm',
+   o:[
+   { i:'🧥', name:'NYC-Winter Outfit, Day into Night', when:'Kimchi class · hanbok photoshoot · Bukchon lunch · K-beauty or Legend Heroes · Le Chamber · Schedule Cheongdam',
+     txt:'There is no hotel stop today, so one outfit does everything.<ul><li><b>Kimchi class:</b> aprons are provided, but chili paste stains. Dark colors, sleeves that push up, no fuzzy cuffs, rings off.</li><li><b>Hanbok photoshoot:</b> the silk goes on over your clothes, so keep the layer underneath thin and slim. These are the portraits of the trip, so arrive with hair and makeup camera-ready.</li><li><b>Dinner:</b> both Le Chamber and Schedule Cheongdam are stylish, smart-casual rooms. The look finishes there with a shoe and top swap.</li></ul>',
+     wm:W('a dark, slim cashmere or fine knit with tailored trousers, or a knit dress with tights, and winter boots.','a dark fine knit or collared shirt, trousers, and sneakers they can play in at Legend Heroes.') },
+   { i:'👠', name:'Car Bag for the Evening', when:'The 6:30 change, done in the car on the way to Le Chamber',
+     txt:'',
+     wm:W('evening shoes, earrings and a blouse. Day shoes and shopping bags go back to the hotel in the Sprinter.','loafers and a fresh shirt riding in the minivan. Two hours of virtual sports is more of a workout than it sounds.') },
+   ]},
+ { n:3, date:'2026-12-23', city:'seoul', title:'Mother-of-Pearl, Robots & Drums', d:'Wed Dec 23 · Bukchon · Dobong · Nowon · Cheongdam',
+   wxNote:'Out 9:30am to about 10:30pm, the Sprinter with you all day',
+   o:[
+   { i:'🧥', name:'NYC-Winter Outfit, Day into Night', when:'Mother-of-pearl workshop · lunch · RAIM robot museum · samulnori drumming',
+     txt:'<ul><li><b>Mother-of-pearl workshop:</b> three hours at a worktable with lacquer. Dark colors and sleeves that stay put.</li><li><b>RAIM:</b> walking the galleries, so comfortable shoes.</li><li><b>Drumming:</b> samulnori lessons are usually taught on floor cushions with shoes off. Wear trousers with some stretch (not a skirt), <b>nice socks</b> since everyone sees them, and boots that come off easily. It is 90 minutes of real playing, so wear a layer you can peel off.</li></ul>',
+     wm:W('dark stretch trousers, a fitted knit and easy-off winter boots.','dark trousers with some give, a fine knit and shoes that slip off easily.') },
+   { i:'👠', name:'Car Bag for People the Terrace', when:'Change in the Sprinter on the 6:30 drive · dinner at 8:00',
+     txt:'No posted dress code, but it is a scene and the last night in Seoul, so it is the dressiest of the three Seoul dinners.',
+     wm:W('evening shoes, earrings, a blouse and a real touch-up kit after the drumming.','loafers, a fresh shirt, and a blazer if they like.'),
+     note:'Nothing to carry home: your mother-of-pearl pieces are delivered to the hotel while you are at dinner.' },
+   { i:'📦', name:'Tonight: Pack the Ship-Home Box', when:'Back at the hotel · the concierge ships it home on Dec 24',
+     txt:'<ul><li><b>Ship home:</b> coats, gloves, hats, scarves, boots, heavy knits, the three Seoul outfits, any evening shoes you will not wear in the tropics, the mother-of-pearl pieces (well wrapped), the K-beauty haul and other Seoul shopping.</li><li><b>Keep out:</b> your warmest sweater, your packable layer, the airplane outfit, and everything for Bangkok and Phuket.</li><li><b>Order room service</b> for about 6:30am. The Sprinter leaves at 7:20.</li></ul>' },
+   ]},
+ { n:4, date:'2026-12-24', city:'bangkok', title:'Seoul to Bangkok', d:'Thu Dec 24 · Four Seasons Bangkok',
+   wxNote:'Freezing at 7:20am in Seoul · about 90°F when you land in Bangkok',
+   o:[
+   { i:'✈️', name:'Airplane Outfit', when:'Sprinter 7:20am · Thai Airways 657, Business, about 5½ hours',
+     txt:'No coat now (it shipped), so your warmest sweater does the work, over a light linen or cotton base. You are barely outdoors: lobby to Sprinter, Sprinter to terminal, where the VIP agents meet you. Peel the sweater off on the plane and land already dressed for the heat. Keep sandals or loafers in your carry-on.' },
+   { i:'🌆', name:'Dinner in Deal: Sirocco', when:'63rd floor, open-air · 7:30pm · a fresh change after the 4:45 check-in',
+     txt:'Sirocco enforces smart casual: no athletic wear, no flip-flops, no sleeveless shirts for men, and no backpacks or shopping bags upstairs. It is outdoors and high up, so it is breezy.',
+     wm:W('what you would wear out to dinner in Deal, plus a wrap for the breeze.','long trousers, a collared shirt with sleeves, and loafers. Nothing athletic.') },
+   ]},
+ { n:5, date:'2026-12-25', city:'bangkok', title:'Temple, Tuk-tuks & Chinatown', d:'Fri Dec 25 · Bangkok',
+   wxNote:'Dry season · upper 80s and sunny',
+   o:[
+   { i:'🛕', name:'Temple Outfit for Very Hot Weather', when:'Wat Arun 8:30am · Supanniga lunch · Platinum Fashion Mall',
+     txt:'Wat Arun sets the rules for the whole day: shoulders and knees covered for everyone, nothing see-through. It will be around 90°F, so choose <b>loose, breathable linen or cotton in light colors</b>. You take shoes off at some halls, so wear slip-ons (no socks needed). If you climb the central tower, the steps are steep and narrow, which is why trousers are easier than a skirt. Supanniga and Platinum are air-conditioned.',
+     wm:W('loose linen trousers (or a midi skirt), a light top with sleeves or a thin cardigan over the shoulders, and slip-on sandals with grip.','lightweight linen trousers, a breathable short-sleeve shirt and slip-on shoes. No shorts today.') },
+   { i:'🛺', name:'Dinner in Deal: Tuk-tuks & Red Rose', when:'Fresh change at 5:30 · tuk-tuks 7:00 · flower market · Chinatown · Red Rose 9:00',
+     txt:'Red Rose posts a smart-casual code: no athletic wear, slippers or sleeveless T-shirts, and men need long trousers and closed shoes. Tuk-tuks are open-air and windy, so tie your hair back. The flower market floors are often wet, so wear shoes you do not mind splashing. Chinatown is packed on a Friday night: carry a zipped cross-body bag.',
+     wm:W('like a night out to dinner in Deal, and a wrap for Red Rose’s air conditioning.','long trousers, a collared shirt and closed shoes.') },
+   ]},
+ { n:6, date:'2026-12-26', city:'bangkok', title:'Canals, Chatuchak & a River Night', d:'Sat Dec 26 · Bangkok',
+   wxNote:'Around 90°F by day, upper 70s at dinner',
+   o:[
+   { i:'🔥', name:'Outfit for a Very Hot City Day', when:'Long-tail from the Four Seasons pier 8:30 · Artist’s House stop (requested) · Chatuchak 1:30–5:30',
+     txt:'No temple today, so dress for heat and walking.<ul><li><b>Long-tail:</b> open-air with morning sun, so sunglasses and a hat. There is no bathroom on board.</li><li><b>Chatuchak:</b> four hours on your feet in narrow, crowded aisles with little air conditioning. Comfortable sneakers and a zipped cross-body bag with cash.</li><li><b>In your bag:</b> a tape measure, your room measurements, phone photos of the rooms you are shopping for, and a foldable tote. Anything big gets shipped.</li></ul>',
+     wm:W('a light top, breathable trousers or a skirt, and comfortable sneakers.','tailored shorts are fine today, with a linen shirt and sneakers.') },
+   { i:'🌆', name:'Dinner in Deal: SEEN', when:'Fresh change at 5:30 · car 7:30 · 26th floor, outdoor table',
+     txt:'Smart casual. Covered shoes are required indoors, and if it rains they move you inside.',
+     wm:W('like a night out to dinner in Deal, and a wrap for the breeze.','long trousers, a collared shirt and loafers.') },
+   { i:'📦', name:'Tonight: Pack Before SEEN', when:'The Sprinter leaves at 7:10am',
+     txt:'Ship the Chatuchak finds and any Bangkok shopping home from the Four Seasons. Tomorrow’s flight is Economy, and Thai’s domestic Economy allowance is <b>one checked bag per person, up to 23 kg (about 50 lb)</b>. An extra bag from Bangkok is listed at ฿1,260 (about $38).' },
+   ]},
+ { n:7, date:'2026-12-27', city:'phuket', title:'Bangkok to Phuket · Arriving at Trisara', d:'Sun Dec 27 · Trisara',
+   wxNote:'Hot at both ends · around 80°F at dinner',
+   o:[
+   { i:'✈️', name:'Airplane Outfit', when:'Sprinter 7:10am · Thai Airways 205, Economy, 9:40–11:10 · at Trisara about 12:15',
+     txt:'Light linen and slip-ons. <b>Keep a swimsuit, a cover-up and sunscreen in your carry-on:</b> check-in is 2:00, so if the villas are not ready you can go straight to the pool or beach.' },
+   { i:'💆', name:'Spa & Pool Afternoon', when:'JARA oil massage 3:00–4:00 · pool and beach · sunset cocktails 5:30',
+     txt:'Robes and slippers are provided at the spa. Swimsuit and cover-up through sunset.' },
+   { i:'🌅', name:'Aruba / St. Barth Dinner: La Crique', when:'Trisara’s oceanfront restaurant · 7:00pm',
+     txt:'No posted dress code. Bring bug spray for the outdoor tables after dark.',
+     wm:W('resort wear, like going out to dinner in Aruba, with flat or wedge sandals for the walk down.','linen trousers, a linen or collared shirt, and loafers.') },
+   ]},
+ { n:8, date:'2026-12-28', city:'phuket', title:'Phang Nga Bay, then Fatboy Slim', d:'Mon Dec 28 · Phuket',
+   wxNote:'Upper 80s and sunny · Phang Nga Bay is sheltered and usually calm',
+   o:[
+   { i:'⛵', name:'Boat Day', when:'Julian’s van picks up at Trisara 7:30am · Grand Banks, Ao Po 8:30 · sea caves · James Bond Island · lunch aboard',
+     txt:'<ul><li>Swimsuit under a cover-up</li><li>Hat and sunglasses</li><li>Reef-safe sunscreen</li><li>Flip-flops or sandals that can get wet (the crew paddles the kayaks, so no water shoes needed)</li><li>Small dry bag for your phone in the kayak</li></ul>' },
+   { i:'👜', name:'Evening Bag for Café del Mar', when:'Pack it the night before · change on the boat on the way back (two cabins with bathrooms)',
+     txt:'<ul><li>Evening outfit and flat sandals you can dance in (the pool is covered over as the dance floor)</li><li>Toiletries, hairbrush or dry shampoo, makeup, phone charger, a light layer</li><li>A small evening bag: Café del Mar bans sportswear, fanny packs, plastic bags and satchels. Wet things and beach bags stay in the car all night.</li><li>Reservation <b>62K2KDWPAJG8</b> on your phone for the door</li></ul>' },
+   { i:'🎧', name:'Aruba / St. Barth Night: Fatboy Slim at Café del Mar', when:'Leave Ao Po by 6:00 · arrive 7:00 (7:20 at the latest) · Oasis VIP Deck · home about 10:30–11',
+     txt:'Beach chic, and dressed to dance.',
+     wm:W('a beach-club night, like going out in St. Barth. Something you can move in, and flat sandals.','a linen shirt, linen trousers or tailored shorts, and loafers or espadrilles. Nothing athletic.') },
+   ]},
+ { n:9, date:'2026-12-29', city:'phuket', title:'Elephants & a Jungle Dinner', d:'Tue Dec 29 · Phuket',
+   wxNote:'Upper 80s by day · around 80°F at dinner',
+   o:[
+   { i:'🐘', name:'Elephant Outfit', when:'Pickup from Trisara for Phuket Mountain Elephant Care · 9:30 · about 2½ hours',
+     txt:'<b>Swimsuit, shorts, T-shirt and old sneakers</b>, all things you do not mind ruining: bath time gets wet and muddy. Bring a clean change of clothes for after. The camp provides showers, towels, shampoo, a hair dryer, slippers and mosquito repellent, plus a Thai lunch. There is a photo and video team, so wear colors you would like to see in the pictures. Sunscreen, hat and sunglasses.' },
+   { i:'🏊', name:'Pool Afternoon', when:'Back at Trisara about 2:30',
+     txt:'A fresh swimsuit and cover-up.' },
+   { i:'🌴', name:'Aruba / St. Barth Dinner: Three Monkeys', when:'Monkey Dome, private dinner with saxophone · 7:00pm',
+     txt:'You are on wooden walkways and stairs among the trees, in the jungle after dark. Bug spray is a must tonight.',
+     wm:W('resort wear, like going out to dinner in Aruba, with flat sandals or wedges.','linen trousers, a linen shirt and loafers.') },
+   ]},
+ { n:10, date:'2026-12-30', city:'phuket', title:'Racha Islands, then Catch Beach Club', d:'Wed Dec 30 · Phuket',
+   wxNote:'Upper 80s and sunny · around 80°F at dinner',
+   o:[
+   { i:'⛵', name:'Boat Day', when:'Van picks up at Trisara 7:30am · Cranchi, Ao Po 8:30 · Racha Yai · lunch aboard · back about 4:00',
+     txt:'<ul><li>Swimsuit under a cover-up</li><li>Hat and sunglasses</li><li>Reef-safe sunscreen</li><li>Flip-flops or sandals that can get wet</li></ul>Snorkel gear, paddleboards, the slide and the yacht pool are on board; anyone staying out of the water has the flybridge and the bow.' },
+   { i:'🍸', name:'Aruba / St. Barth Dinner: Catch Beach Club', when:'Car leaves Trisara 6:45 · table on the sand 7:30 · DJ into the night',
+     txt:'No official dress code; evenings at Bang Tao are smart casual, and most clubs say no flip-flops.',
+     wm:W('resort wear, like going out to dinner in Aruba, with flat sandals for the sand.','linen trousers or tailored shorts, a linen shirt, and loafers or leather sandals. No flip-flops.') },
+   ]},
+ { n:11, date:'2026-12-31', city:'phuket', title:'Sportfishing, then New Year’s Eve', d:'Thu Dec 31 · Trisara',
+   wxNote:'Upper 80s by day · high 70s to about 80°F at midnight',
+   o:[
+   { i:'🎣', name:'Boat Day', when:'Van picks up at Trisara 8:30am · Ocean Pearl, Ao Po 9:30 · Khai Island swim stop · back about 2:30',
+     txt:'<ul><li>Swimsuit under a cover-up</li><li>Hat and sunglasses (polarized lenses help you see the fish)</li><li>Reef-safe sunscreen</li><li>Flip-flops, or barefoot on the deck</li></ul>Don’t worry about your hair: the JARA salon blow-dry is at 4:30.' },
+   { i:'✨', name:'NYE Gala: Jewel Elegance in the Garden', when:'“The Garden of Manohra” on The Deck · dinner, live jazz, a cabaret show, midnight fireworks over the sea · arrival time being confirmed with Trisara',
+     txt:'The dressiest night of the trip. It is outdoors by the sea, so choose lightweight fabric for the warm night.',
+     wm:W('a long dress or elegant cocktail dress, ideally in a jewel tone (emerald, sapphire, ruby), with statement costume jewelry. Block heels or wedges for the deck and lawn, and a wrap for after midnight.','a lightweight blazer with linen or tropical-weight trousers, a jewel-colored shirt or pocket square, and loafers.') },
+   ]},
+ { n:12, date:'2027-01-01', city:'phuket', title:'Phi Phi, then Siam Niramit', d:'Fri Jan 1 · Phuket',
+   wxNote:'Upper 80s and sunny · around 80°F in the evening',
+   o:[
+   { i:'⛵', name:'Boat Day', when:'Van picks up at Trisara 7:00am · Prada power catamaran, Ao Po 8:00 · Maya Bay · Pileh Lagoon · Monkey Island · back about 4:00',
+     txt:'<ul><li>Swimsuit under a cover-up</li><li>Hat and sunglasses</li><li>Reef-safe sunscreen</li><li>Flip-flops or sandals: at Maya Bay you walk ashore on a boardwalk</li><li><b>Monkey Island:</b> the macaques grab anything loose. Bring only what fits in a zipped bag, and no snacks in your hands.</li></ul>' },
+   { i:'🎭', name:'Aruba / St. Barth Dinner: Cielo & Spice, then Siam Niramit', when:'Dinner at the resort 6:00–7:00 · Alphard 7:00 · show 8:30–9:40 · back about 10:15',
+     txt:'One outfit for both. Siam Niramit is a big air-conditioned theater and you sit for over an hour.',
+     wm:W('resort wear, like going out to dinner in Aruba, plus a wrap.','linen trousers, a linen or collared shirt, and loafers.') },
+   ]},
+ { n:13, date:'2027-01-02', city:'phuket', title:'The “We’re Not Going Anywhere” Day', d:'Sat Jan 2 · Trisara',
+   wxNote:'Upper 80s and sunny · around 80°F at dinner',
+   o:[
+   { i:'🏖', name:'Resort Day', when:'Late breakfast · beach and pool · Cielo & Spice lunch 1:00 · JARA deep tissue 4:00',
+     txt:'Swimsuit and cover-up all day. Lunch is at the resort, so a cover-up is fine. Robes and slippers at the spa.',
+     note:'<b>Pack most of your suitcase this afternoon, before the spa.</b> Checkout tomorrow is at noon, and you won’t want a packing job waiting after Carpe Diem.' },
+   { i:'🍸', name:'Aruba / St. Barth Dinner: Carpe Diem', when:'Car leaves Trisara 8:10 · seafront table on Bang Tao Beach 8:30',
+     txt:'Bring bug spray for the beachfront table.',
+     wm:W('resort wear, like going out to dinner in Aruba, with flat sandals or wedges for the sand.','linen trousers, a linen shirt, and loafers or leather sandals. No flip-flops.') },
+   ]},
+ { n:14, date:'2027-01-03', city:'phuket', title:'Jazz Brunch, Then Home', d:'Sun Jan 3 – Mon Jan 4',
+   wxNote:'Phuket upper 80s · New York in the 30s°F when you land at 8:15am Monday',
+   o:[
+   { i:'🎷', name:'Jazz Brunch & Last Swim', when:'Pack and check out at noon · Sunday Jazz Brunch · pool until the 3:30 car',
+     txt:'Your dressiest cover-up is the brunch look. Suitcases go to the lobby store at noon, so keep a <b>pool bag</b> with you: swimsuit, cover-up, sunscreen, and your airplane outfit to change into. Ask the butler where you can shower and change before the 3:30 car.' },
+   { i:'✈️', name:'Airplane Outfit', when:'VIP departure at Phuket · Emirates First, EK 379 to Dubai, then EK 203 (A380) to JFK',
+     txt:'Soft, comfortable layers and slip-on shoes. Emirates gives you pajamas in First, and the A380 has the shower spa. <b>Your packable layer</b> is in your carry-on for landing at JFK in January, since the coats shipped home from Seoul.' },
+   ]},
+];
+
+/* ---------- checklist ---------- */
+const LIST = [
+ { s:'👗 Clothes', who:'w', items:[
+   ['4 airplane outfits','2 long-haul, 2 short hops'],
+   ['3 NYC-winter outfits, day into night','Seoul · plus 2–3 blouses to swap in at night'],
+   ['1 temple outfit for very hot weather','Dec 25, Wat Arun · loose light linen, shoulders and knees covered'],
+   ['1 outfit for a very hot city day','Dec 26 · long-tail, Artist’s House, Chatuchak'],
+   ['3 “dinner in Deal” outfits','Sirocco, Red Rose, SEEN'],
+   ['6 Aruba / St. Barth dinner outfits','La Crique, Café del Mar, Three Monkeys, Catch, Cielo & Spice with Siam Niramit, Carpe Diem'],
+   ['1 NYE gala dress and costume jewelry','Jewel tone: emerald, sapphire or ruby'],
+   ['8 swimsuits · 8 cover-ups','One cover-up dressy enough for the jazz brunch'],
+   ['1 elephant outfit','Swimsuit, shorts, T-shirt and old sneakers'],
+ ]},
+ { s:'👔 Clothes', who:'m', items:[
+   ['4 airplane outfits','2 long-haul, 2 short hops'],
+   ['3 NYC-winter outfits, day into night','Seoul · plus 2 fresh shirts for the evenings'],
+   ['1 temple outfit for very hot weather','Dec 25 · lightweight linen trousers, breathable shirt with sleeves'],
+   ['1 outfit for a very hot city day','Dec 26 · tailored shorts are fine'],
+   ['3 “dinner in Deal” outfits','Long trousers, collared shirt, loafers · Sirocco, Red Rose, SEEN'],
+   ['6 Aruba / St. Barth dinner outfits','Linen trousers or tailored shorts, linen shirts'],
+   ['1 NYE gala look','Lightweight blazer, tropical-weight trousers, a jewel-colored shirt or pocket square'],
+   ['8 swim trunks','Plus a linen shirt or two for the boats'],
+   ['1 elephant outfit','Swim trunks, shorts, T-shirt and old sneakers'],
+ ]},
+ { s:'🧥 Layers', who:'w', items:[
+   ['Coat set','Coat, gloves, hat, scarf · ships home from Seoul'],
+   ['Warm sweater','For the Dec 24 morning · travels with you'],
+   ['Cardigan','Seoul swaps and Wat Arun'],
+   ['Wrap','Sirocco, Red Rose, SEEN, the gala, Siam Niramit'],
+   ['Packable layer','In your carry-on for landing at JFK'],
+ ]},
+ { s:'🧥 Layers', who:'m', items:[
+   ['Coat set','Coat, gloves, scarf · ships home from Seoul'],
+   ['Warm sweater','For the Dec 24 morning · travels with you'],
+   ['Packable layer','In your carry-on for landing at JFK'],
+ ]},
+ { s:'👠 Shoes', who:'w', items:[
+   ['Winter boots (easy on/off)','Shoes come off at the spa and the drumming lesson'],
+   ['Evening shoes','Seoul nights'],
+   ['Slip-on sneakers','Chatuchak and walking days'],
+   ['Flat sandals','Temples, resort, Café del Mar dancing'],
+   ['Dressy sandals or block heels','Deal dinners and the gala'],
+   ['Flip-flops','Boats and pool'],
+ ]},
+ { s:'👞 Shoes', who:'m', items:[
+   ['Leather sneakers','Seoul days'],
+   ['Loafers','Every dinner · closed shoes required at several'],
+   ['Slip-on sneakers','Temple and Chatuchak'],
+   ['Leather sandals','Resort dinners'],
+   ['Flip-flops','Boats and pool'],
+ ]},
+ { s:'🩲 Underwear & Sleep', who:'all', items:[
+   ['Underwear for 16 days',''],
+   ['Bras','Everyday, strapless for the gala if needed, sports bras for the elephants','w'],
+   ['Socks for Seoul and the flights','Nice ones for the drumming day: everyone sees them'],
+   ['Pajamas for 13 nights','Emirates gives you pajamas on the flight home'],
+ ]},
+ { s:'🧴 Everything Else', who:'all', items:[
+   ['Supplements',''],
+   ['Medicine','In your carry-on, with a few extra days’ worth'],
+   ['Makeup','','w'],
+   ['Makeup removal','','w'],
+   ['Moisturizers','A rich one for the dry Seoul winter'],
+   ['Perfume','','w'],
+   ['Shower stuff',''],
+   ['Hair stuff','Dual-voltage tools only: Korea and Thailand are 220V'],
+   ['Contacts stuff',''],
+   ['Glasses and sunglasses',''],
+   ['Sunscreen and bug spray','Reef-safe sunscreen for the lagoons'],
+   ['Travel jewelry','','w'],
+   ['Passports','Valid 6+ months · photos of them saved on your phone'],
+   ['Chargers',''],
+   ['Kindle / laptop / iPad',''],
+   ['Universal adapter','Korea and Thailand use different plugs'],
+   ['Credit cards: Visa or Mastercard, not Amex','Amex is accepted far less often in Thailand'],
+   ['Cash: won and baht','See the Money tab on Tips & FAQs'],
+   ['Tip envelopes and small bills','Korea tips go in an envelope'],
+   ['Thailand arrival card (TDAC)','Online, free, in Seoul between Dec 21 and 23 · one person can submit for all four'],
+   ['Pen','For the Korean arrival card on the plane'],
+   ['Zip-top bags','Wet swimsuits, the Café del Mar change, carry-on liquids'],
+   ['Tide pen','Kimchi day'],
+   ['Packing cubes, one just for Seoul','Makes the ship-home box quick'],
+   ['Hand warmers','Seoul in the 20s°F'],
+   ['Compression socks','The two long-haul flights'],
+ ]},
+ { s:'🎒 Bags', who:'all', items:[
+   ['Small evening bag','Café del Mar bans satchels and fanny packs'],
+   ['Zipped cross-body bag','Chatuchak and Chinatown'],
+   ['Car bag','The Seoul evening swaps'],
+   ['Pool bag','Jan 3, after checkout'],
+   ['Small dry bag','Phones in the kayak'],
+   ['Foldable tote','Chatuchak'],
+   ['Tape measure','Chatuchak · plus room measurements and photos'],
+ ]},
+];
+
+/* ---------- render days ---------- */
+function wxBox(day, fc){
+  const L = LOCS[day.city];
+  const f = fc && fc[day.city] && fc[day.city][day.date];
+  if (f) return `<div class="pk-wx">☀️ Day <b>${Math.round(f.hiF)}°</b> · 🌙 Night <b>${Math.round(f.loF)}°</b><span class="src">${esc(L.label)} · AccuWeather forecast</span></div>`;
+  return `<div class="pk-wx">☀️ Day <b>${L.hi}°</b> · 🌙 Night <b>${L.lo}°</b><span class="src">${esc(L.label)} · typical late December</span></div>`;
+}
+function renderDays(fc){
+  document.getElementById('daysOut').innerHTML = DAYS.map(day => `
+    <div class="pk-day" id="day${day.n}">
+      <div class="pk-dh"><div class="pk-dn">${day.n}</div><div class="pk-dt"><div class="t">${esc(day.title)}</div><div class="d">${esc(day.d)}</div></div>${wxBox(day, fc)}</div>
+      <div class="pk-body">
+        <div class="pk-note" style="margin:14px 0 4px">${esc(day.wxNote)}</div>
+        ${day.o.map(o => `<div class="pk-o">
+          <div class="pk-on"><span class="i">${o.i}</span>${esc(o.name)}</div>
+          ${o.when ? `<div class="pk-when">${esc(o.when)}</div>` : ''}
+          ${o.txt ? `<div class="pk-txt">${o.txt}</div>` : ''}
+          ${o.wm ? `<div class="pk-wm"><div><b>Women:</b> ${esc(o.wm.w)}</div><div><b>Men:</b> ${esc(o.wm.m)}</div></div>` : ''}
+          ${o.note ? `<div class="pk-note">${o.note}</div>` : ''}
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+renderDays(null);
+
+/* live forecast through the hub's AccuWeather edge function */
+(async () => {
+  try {
+    const get = L => db.functions.invoke('weather', { body: { lat: L.lat, lng: L.lng } })
+      .then(r => (r.error || !r.data || r.data.error) ? null : r.data).catch(() => null);
+    const [seoul, bangkok, phuket] = await Promise.all([get(LOCS.seoul), get(LOCS.bangkok), get(LOCS.phuket)]);
+    const fc = {};
+    for (const [k, d] of Object.entries({ seoul, bangkok, phuket })) {
+      fc[k] = d ? Object.fromEntries((d.daily || []).filter(x => x.hiF != null).map(x => [x.date, x])) : {};
+    }
+    renderDays(fc);
+  } catch (e) { /* averages stay */ }
+})();
+
+/* ---------- checklist ---------- */
+const user = (getCurrentUser() || 'guest').trim();
+const KEY = 'asia_pack_v1_' + user.toLowerCase();
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const first = user.split(/\s+/)[0].toLowerCase();
+let who = state.__who || (['marshall','ted','teddy','theodore'].includes(first) ? 'm' : 'w');
+
+function visibleItems(){
+  const out = [];
+  LIST.forEach((sec, si) => {
+    if (sec.who !== 'all' && sec.who !== who) return;
+    const items = sec.items.map((it, ii) => ({ label: it[0], sub: it[1], only: it[2], id: `${sec.who}-${si}-${ii}` }))
+      .filter(it => !it.only || it.only === who);
+    out.push({ s: sec.s, items });
+  });
+  return out;
+}
+function renderList(){
+  document.querySelectorAll('#whoBtns button').forEach(b => b.classList.toggle('on', b.dataset.w === who));
+  const secs = visibleItems();
+  document.getElementById('listOut').innerHTML = secs.map(sec => {
+    const done = sec.items.filter(it => state[it.id]).length;
+    return `<div class="cl-sec"><div class="cl-sh">${esc(sec.s)}<span class="n">${done} / ${sec.items.length}</span></div>
+      ${sec.items.map(it => `<label class="cl-it${state[it.id] ? ' done' : ''}"><input type="checkbox" data-id="${it.id}"${state[it.id] ? ' checked' : ''}><span class="lb"><b>${esc(it.label)}</b>${it.sub ? `<span class="s">${esc(it.sub)}</span>` : ''}</span></label>`).join('')}
+    </div>`;
+  }).join('');
+  document.querySelectorAll('#listOut input').forEach(cb => cb.addEventListener('change', () => {
+    if (cb.checked) state[cb.dataset.id] = 1; else delete state[cb.dataset.id];
+    save(); renderList();
+  }));
+  const all = secs.flatMap(s => s.items), n = all.filter(it => state[it.id]).length;
+  const pct = all.length ? Math.round(n / all.length * 100) : 0;
+  document.getElementById('clFill').style.width = pct + '%';
+  document.getElementById('clPct').textContent = `${pct}% · ${n} of ${all.length}`;
+}
+function setWho(w){ who = w; state.__who = w; save(); renderList(); }
+function resetList(){
+  if (!confirm('Clear all your ticks on this list?')) return;
+  const w = state.__who; state = {}; if (w) state.__who = w; save(); renderList();
+}
+function showTab(id, btn){
+  document.querySelectorAll('.hpanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.hotel-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active'); btn.classList.add('active');
+  document.getElementById('clBar').classList.toggle('show', id === 'tabList');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+renderList();
+if (location.hash === '#checklist') showTab('tabList', document.querySelector('.hotel-tab[data-p="tabList"]'));
+
+window.showTab = showTab; window.setWho = setWho; window.resetList = resetList;
 </script>
 </body>
 </html>
