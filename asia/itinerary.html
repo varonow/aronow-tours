@@ -14,6 +14,49 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="stylesheet" href="css/style.css?v=6">
 <style>.nye-fly{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0 4px}.nye-fly a{display:block;text-decoration:none;color:inherit;font-size:.72rem;text-align:center;line-height:1.3}.nye-fly img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(0,0,0,.1);display:block;margin-bottom:5px}</style>
+<style>
+.print-btns{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.print-btns button{font-family:'Lato',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--navy);background:var(--gold-2);border:none;border-radius:30px;padding:10px 20px;cursor:pointer}
+.print-btns button:hover{background:var(--sand)}
+.print-only{display:none}
+@media print{
+  @page{size:letter;margin:0.55in 0.5in}
+  html,body{background:#fff!important;font-size:11pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;transition:none!important}
+  .nav,.nav-spacer,.nav-overlay,.nav-drawer,.scroll-progress,.day-tabs-wrap,.print-btns,.event-chev,footer{display:none!important}
+  .print-only{display:block}
+  .itin-header{background:#fff!important;padding:0 0 14px!important;border-bottom:2px solid #C09A46;margin-bottom:6px}
+  .itin-header h1{color:#14263F!important;font-size:24pt!important;margin-bottom:4px}
+  .itin-header h1 em{color:#9A7A1E!important}
+  .itin-header .sub,.itin-header .sec-eyebrow{color:#555!important}
+  .print-stamp{font-size:8.5pt;color:#777;margin-top:6px;letter-spacing:.5px}
+  .itin-body{max-width:none!important;padding:0!important}
+  .day-section{padding:16px 0 10px!important;border-bottom:1px solid #ddd}
+  .day-header{margin-bottom:10px!important;gap:14px!important;break-inside:avoid;break-after:avoid}
+  .day-num{font-size:34pt!important;width:56px!important}
+  .day-title{font-size:16pt!important}
+  .day-highlight{padding:8px 12px!important;font-size:10pt!important;margin-top:8px!important}
+  .events{gap:6px!important}
+  .event{border:1px solid #ddd!important;break-inside:avoid;page-break-inside:avoid}
+  .event-toggle{padding:7px 12px!important;background:#F7F2E8!important;cursor:default}
+  .event-time{font-size:10pt}
+  .event-title{font-size:11.5pt!important}
+  .event-body{max-height:none!important;overflow:visible!important}
+  .event-inner{padding:2px 12px 10px!important}
+  .event-desc{font-size:10pt!important;line-height:1.5!important;padding-top:6px!important}
+  .event-info,.event-note,.event-conf{font-size:9pt!important;margin-top:6px!important;padding:5px 9px!important;line-height:1.45!important}
+  .nye-fly{grid-template-columns:repeat(5,1fr)!important}
+  .nye-fly img{height:110px!important}
+  a{color:inherit!important;text-decoration:none!important;border:none!important}
+  body.print-summary .event-body,body.print-summary .day-highlight,body.print-summary .day-loc{display:none!important}
+  body.print-summary .event{border:none!important;border-bottom:1px solid #eee!important;border-radius:0!important}
+  body.print-summary .event-toggle{background:#fff!important;padding:3px 4px!important}
+  body.print-summary .day-section{padding:10px 0 8px!important;break-inside:avoid}
+  body.print-summary .day-num{font-size:24pt!important}
+  body.print-summary .day-title{font-size:13pt!important}
+  body.print-summary .day-header{margin-bottom:4px!important}
+}
+</style>
 </head>
 <body>
 
@@ -23,6 +66,8 @@
   <div class="sec-eyebrow">Seoul &middot; Bangkok &middot; Phuket &middot; Dec 2026</div>
   <h1>Our <em>Itinerary</em></h1>
   <div class="sub">December 20 &ndash; January 3 &middot; 14 nights &middot; two couples</div>
+  <div class="print-btns"><button type="button" onclick="printItin('full')">🖨 Print full itinerary</button><button type="button" onclick="printItin('summary')">🖨 Print day-by-day summary</button></div>
+  <div class="print-only print-stamp" id="printStamp"></div>
 </header>
 <div class="day-tabs-wrap"><div class="day-tabs" id="dayTabs"><a class="day-tab" data-id="d0" href="#d0" onclick="jump(event,'d0')"><div class="day-tab-date">Dec 21</div><div class="day-tab-name">Arrive</div></a><a class="day-tab" data-id="d1" href="#d1" onclick="jump(event,'d1')"><div class="day-tab-date">Dec 22</div><div class="day-tab-name">Hanbok Day</div></a><a class="day-tab" data-id="d2" href="#d2" onclick="jump(event,'d2')"><div class="day-tab-date">Dec 23</div><div class="day-tab-name">Craft &amp; Robots</div></a><a class="day-tab" data-id="d3" href="#d3" onclick="jump(event,'d3')"><div class="day-tab-date">Dec 24</div><div class="day-tab-name">&rarr; Bangkok</div></a><a class="day-tab" data-id="d4" href="#d4" onclick="jump(event,'d4')"><div class="day-tab-date">Dec 25</div><div class="day-tab-name">Chaotic BKK</div></a><a class="day-tab" data-id="d5" href="#d5" onclick="jump(event,'d5')"><div class="day-tab-date">Dec 26</div><div class="day-tab-name">Chatuchak</div></a><a class="day-tab" data-id="d6" href="#d6" onclick="jump(event,'d6')"><div class="day-tab-date">Dec 27</div><div class="day-tab-name">&rarr; Trisara</div></a><a class="day-tab" data-id="d7" href="#d7" onclick="jump(event,'d7')"><div class="day-tab-date">Dec 28</div><div class="day-tab-name">Phang Nga</div></a><a class="day-tab" data-id="d8" href="#d8" onclick="jump(event,'d8')"><div class="day-tab-date">Dec 29</div><div class="day-tab-name">Elephants</div></a><a class="day-tab" data-id="d9" href="#d9" onclick="jump(event,'d9')"><div class="day-tab-date">Dec 30</div><div class="day-tab-name">Racha</div></a><a class="day-tab" data-id="d10" href="#d10" onclick="jump(event,'d10')"><div class="day-tab-date">Dec 31</div><div class="day-tab-name">NYE</div></a><a class="day-tab" data-id="d11" href="#d11" onclick="jump(event,'d11')"><div class="day-tab-date">Jan 1</div><div class="day-tab-name">Phi Phi</div></a><a class="day-tab" data-id="d12" href="#d12" onclick="jump(event,'d12')"><div class="day-tab-date">Jan 2</div><div class="day-tab-name">Rest</div></a><a class="day-tab" data-id="d13" href="#d13" onclick="jump(event,'d13')"><div class="day-tab-date">Jan 3</div><div class="day-tab-name">Home</div></a></div></div>
 <div class="itin-body"><div class="day-section" id="d0">
@@ -447,6 +492,15 @@ function jump(e,id){e.preventDefault();document.getElementById(id).scrollIntoVie
    document.getElementById('scrollProgress').style.width=(st/h*100)+'%';});
 })();
 
+function printItin(mode){
+  document.body.classList.toggle('print-summary', mode==='summary');
+  var d=new Date();
+  var st=document.getElementById('printStamp');
+  if(st) st.textContent=(mode==='summary'?'Day-by-day summary':'Full itinerary')+' · printed '+d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+' · times are local · latest version at aronow.tours/asia';
+  setTimeout(function(){window.print();},50);
+}
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-summary');});
+window.printItin = printItin;
 window.toggleEvent = toggleEvent; window.jump = jump;
 </script>
 </body>
