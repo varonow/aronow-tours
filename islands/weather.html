@@ -70,7 +70,7 @@ try {
       <p class="muted" style="margin-top:14px">Days fill in once they're about two weeks away. Early February is dry season on both islands: usually low to mid 80s by day, low to mid 70s at night, warm water and a steady trade-wind breeze.</p>
       <p class="muted" style="margin-top:8px;text-align:center">Forecast by <a href="${esc(a.link || 'https://www.accuweather.com')}" target="_blank" rel="noopener">AccuWeather</a></p></div></section>`;
 } catch (e) {
-  wx.innerHTML = `<section class="band band-white"><div class="wrap narrow" style="text-align:center"><p style="font-size:54px">\u{1F324}️</p><p class="lede">The live forecast is not available right now. Please check back soon.</p><p>Early February is dry season on both islands: usually low to mid 80s by day and low to mid 70s at night.</p><p><a href="https://www.accuweather.com" target="_blank" rel="noopener">See the forecast on AccuWeather</a></p></div></section>`;
+  wx.innerHTML = `<section class="band band-white"><div class="wrap narrow" style="text-align:center"><p style="font-size:54px">\u{1F324}️</p><p class="lede">The live forecast is not available right now. Please check back soon.</p><p>Early February is dry season on both islands: usually low to mid 80s by day and low to mid 70s at night.</p><p>See the forecast on AccuWeather: <a href="https://www.accuweather.com/en/search-locations?query=West%20End%2C%20Anguilla" target="_blank" rel="noopener">Anguilla</a> · <a href="https://www.accuweather.com/en/bl/gustavia/183802/daily-weather-forecast/183802" target="_blank" rel="noopener">St Barths</a></p></div></section>`;
 }
 }
 </script>

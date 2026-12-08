@@ -80,7 +80,7 @@ async function loadWeather(){
         <div style="font-size:40px;margin-bottom:12px">🌤️</div>
         <p style="font-style:italic">Live forecast unavailable right now — check back soon.</p>
         <p style="font-size:13px;margin-top:8px">Typically in late December: Seoul mid-30s°F and dry · Bangkok upper 80s°F and sunny · Phuket upper 80s°F, sea 84°F.</p>
-        <p style="font-size:13px;margin-top:8px"><a href="https://www.accuweather.com" target="_blank" rel="noopener">See the forecast on AccuWeather</a></p>
+        <p style="font-size:13px;margin-top:8px">See the forecast on AccuWeather: <a href="https://www.accuweather.com/en/kr/seoul/226081/daily-weather-forecast/226081" target="_blank" rel="noopener">Seoul</a> · <a href="https://www.accuweather.com/en/th/bangkok/318849/daily-weather-forecast/318849" target="_blank" rel="noopener">Bangkok</a> · <a href="https://www.accuweather.com/en/search-locations?query=Choeng%20Thale%2C%20Phuket" target="_blank" rel="noopener">Phuket</a></p>
       </div>`;
   }
 }
@@ -129,7 +129,7 @@ function render(data,marine){
     }).join('')}
   </div>
   <p style="font-size:13.5px;color:var(--muted);text-align:center;margin-top:18px">AccuWeather forecast, refreshed through the day. Trip days fill in as they come within about two weeks — until then: Seoul mid-30s°F and dry, Bangkok and Phuket upper 80s°F and sunny.</p>
-  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px">Forecast by <a href="https://www.accuweather.com" target="_blank" rel="noopener">AccuWeather</a></p>`;
+  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px">Forecast by AccuWeather · <a href="https://www.accuweather.com/en/kr/seoul/226081/daily-weather-forecast/226081" target="_blank" rel="noopener">Seoul</a> · <a href="https://www.accuweather.com/en/th/bangkok/318849/daily-weather-forecast/318849" target="_blank" rel="noopener">Bangkok</a> · <a href="https://www.accuweather.com/en/search-locations?query=Choeng%20Thale%2C%20Phuket" target="_blank" rel="noopener">Phuket</a></p>`;
 
   document.getElementById('weatherContent').innerHTML = html;
 }
