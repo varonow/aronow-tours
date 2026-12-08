@@ -64,16 +64,24 @@ const R = n => n == null ? '--' : Math.round(n);
 const wIcon = n => n <= 2 ? '☀️' : n <= 4 ? '\u{1F324}️' : n <= 6 ? '⛅' : n <= 8 ? '☁️' : n === 11 ? '\u{1F32B}️' : n === 12 || n === 18 ? '\u{1F327}️' : n <= 14 ? '\u{1F326}️' : n <= 17 ? '⛈️' : n <= 29 ? '❄️' : n === 30 ? '\u{1F975}' : n === 32 ? '\u{1F4A8}' : n <= 34 ? '\u{1F319}' : n <= 38 ? '☁️' : n <= 40 ? '\u{1F326}️' : n <= 42 ? '⛈️' : n <= 44 ? '❄️' : '\u{1F324}️';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function seaDesc(h){ if(h<0.5)return'Glassy — perfect boat day water'; if(h<1.0)return'Slight swell — comfortable'; if(h<1.5)return'Moderate swell'; return'Rough — captain’s call'; }
+const omIcon = c => c === 0 ? '☀️' : c <= 2 ? '\u{1F324}️' : c === 3 ? '☁️' : c <= 48 ? '\u{1F32B}️' : c <= 67 ? '\u{1F327}️' : c <= 77 ? '❄️' : c <= 82 ? '\u{1F326}️' : c <= 86 ? '❄️' : '⛈️';
+const omPhrase = c => c === 0 ? 'Clear' : c <= 2 ? 'Partly sunny' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorms';
+/* Extended outlook (days AccuWeather's 5-day plan doesn't reach): Open-Meteo, free, 16 days. */
+const outlook = L => fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lng}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=16`)
+  .then(r => r.json()).then(j => { const d = j.daily || {}, out = {};
+    (d.time || []).forEach((t, i) => { if (d.temperature_2m_max[i] != null) out[t] = { date: t, hiF: d.temperature_2m_max[i], loF: d.temperature_2m_min[i], rain: d.precipitation_probability_max ? d.precipitation_probability_max[i] : null, code: d.weathercode[i], ext: true }; });
+    return out; }).catch(() => ({}));
 const aw = L => db.functions.invoke('weather', { body: { lat: L.lat, lng: L.lng } })
   .then(r => { if (r.error || !r.data || r.data.error) throw new Error('weather'); return r.data; });
 
 async function loadWeather(){
   try{
-    const [seoul,bangkok,phuket,marine] = await Promise.all([
+    const [seoul,bangkok,phuket,marine,oS,oB,oP] = await Promise.all([
       aw(LOCS.seoul), aw(LOCS.bangkok), aw(LOCS.phuket),
       fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${LOCS.phuket.lat}&longitude=${LOCS.phuket.lng}&daily=wave_height_max,sea_surface_temperature_max&timezone=Asia%2FBangkok&forecast_days=7`).then(r=>r.json()).catch(()=>null),
+      outlook(LOCS.seoul), outlook(LOCS.bangkok), outlook(LOCS.phuket),
     ]);
-    render({seoul,bangkok,phuket},marine);
+    render({seoul,bangkok,phuket},marine,{seoul:oS,bangkok:oB,phuket:oP});
   }catch(e){
     document.getElementById('weatherContent').innerHTML =
       `<div style="text-align:center;padding:40px;color:var(--muted)">
@@ -98,7 +106,8 @@ function cityNow(key,d){
   </div>`;
 }
 
-function render(data,marine){
+function render(data,marine,ext){
+  ext = ext || {};
   const todayISO = new Date().toISOString().split('T')[0];
   const preTrip = todayISO < '2026-12-20';
   const byDate = {};
@@ -124,11 +133,13 @@ function render(data,marine){
     ${TRIP_DAYS.map(td=>{
       const d=byDate[td.city][td.date];
       const cityTag=`<span class="trip-city">${LOCS[td.city].label}</span>`;
+      const x=!d && ext[td.city] && ext[td.city][td.date];
+      if(x) return `<div class="trip-row"><div><div class="trip-row-day">${td.label} ${cityTag}</div><div class="trip-row-activity">${td.activity}</div></div><div class="trip-row-icon" title="${esc(omPhrase(x.code))} · extended outlook">${omIcon(x.code)}</div><div class="trip-row-temp">${R(x.hiF)}°F<div style="font-size:10px;color:var(--muted);font-weight:400;letter-spacing:.5px">OUTLOOK</div></div><div class="trip-row-low">${R(x.loF)}°F</div><div class="trip-row-rain">${x.rain ?? '--'}%</div></div>`;
       if(!d) return `<div class="trip-row"><div><div class="trip-row-day">${td.label} ${cityTag}</div><div class="trip-row-activity">${td.activity}</div></div><div class="trip-row-icon">—</div><div class="trip-row-temp" style="color:var(--muted);font-size:12px">Too far out</div><div class="trip-row-low">—</div><div class="trip-row-rain">—</div></div>`;
       return `<div class="trip-row"><div><div class="trip-row-day">${td.label} ${cityTag}</div><div class="trip-row-activity">${td.activity}</div></div><div class="trip-row-icon" title="${esc(d.phrase)}">${wIcon(d.icon)}</div><div class="trip-row-temp">${R(d.hiF)}°F</div><div class="trip-row-low">${R(d.loF)}°F</div><div class="trip-row-rain">${d.rain ?? '--'}%</div></div>`;
     }).join('')}
   </div>
-  <p style="font-size:13.5px;color:var(--muted);text-align:center;margin-top:18px">AccuWeather forecast, refreshed through the day. Trip days fill in as they come within about two weeks — until then: Seoul mid-30s°F and dry, Bangkok and Phuket upper 80s°F and sunny.</p>
+  <p style="font-size:13.5px;color:var(--muted);text-align:center;margin-top:18px">The next 5 days are AccuWeather’s forecast, refreshed through the day. Days marked <b>OUTLOOK</b> are further out, from Open-Meteo’s free 16-day model: a good early read on the trend, and they switch to AccuWeather once they are 5 days away. Beyond that: Seoul mid-30s°F and dry, Bangkok and Phuket upper 80s°F and sunny.</p>
   <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px">Forecast by AccuWeather · <a href="https://www.accuweather.com/en/kr/seoul/226081/daily-weather-forecast/226081" target="_blank" rel="noopener">Seoul</a> · <a href="https://www.accuweather.com/en/th/bangkok/318849/daily-weather-forecast/318849" target="_blank" rel="noopener">Bangkok</a> · <a href="https://www.accuweather.com/en/search-locations?query=Choeng%20Thale%2C%20Phuket" target="_blank" rel="noopener">Phuket</a></p>`;
 
   document.getElementById('weatherContent').innerHTML = html;

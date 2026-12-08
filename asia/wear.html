@@ -73,9 +73,9 @@
 </div></div>
 
 <div id="tabDays" class="hpanel active">
-  <div class="callout" style="margin:0 0 26px"><b>How this works.</b> Every outfit you need, in order, with the dress codes and what each day really involves. The weather box on each day shows typical late-December temperatures until the day comes within AccuWeather's two-week forecast, then it switches to the real forecast on its own. <b>Seoul ships home (we'll play it by ear):</b> on the night of Dec 23 the winter clothes go in one bag and the Four Seasons ships it home on Dec 24, so from Bangkok on you're travelling light. If the quote is crazy expensive or it gets complicated, keep the bag: the Dec 27 flight already has 2 checked bags each paid (Ted 3).</div>
+  <div class="callout" style="margin:0 0 26px"><b>How this works.</b> Every outfit you need, in order, with the dress codes and what each day really involves. The weather box on each day shows typical late-December temperatures until the day comes within about 16 days, then an extended outlook, and from 5 days out AccuWeather's forecast. It switches on its own. <b>Seoul ships home (we'll play it by ear):</b> on the night of Dec 23 the winter clothes go in one bag and the Four Seasons ships it home on Dec 24, so from Bangkok on you're travelling light. If the quote is crazy expensive or it gets complicated, keep the bag: the Dec 27 flight already has 2 checked bags each paid (Ted 3).</div>
   <div id="daysOut"></div>
-  <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:10px">Forecast by AccuWeather once each day is within range · <a href="https://www.accuweather.com/en/kr/seoul/226081/daily-weather-forecast/226081" target="_blank" rel="noopener">Seoul</a> · <a href="https://www.accuweather.com/en/th/bangkok/318849/daily-weather-forecast/318849" target="_blank" rel="noopener">Bangkok</a> · <a href="https://www.accuweather.com/en/search-locations?query=Choeng%20Thale%2C%20Phuket" target="_blank" rel="noopener">Phuket</a></p>
+  <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:10px">AccuWeather forecast within 5 days · extended outlook from Open-Meteo before that · <a href="https://www.accuweather.com/en/kr/seoul/226081/daily-weather-forecast/226081" target="_blank" rel="noopener">Seoul</a> · <a href="https://www.accuweather.com/en/th/bangkok/318849/daily-weather-forecast/318849" target="_blank" rel="noopener">Bangkok</a> · <a href="https://www.accuweather.com/en/search-locations?query=Choeng%20Thale%2C%20Phuket" target="_blank" rel="noopener">Phuket</a></p>
 </div>
 
 <div id="tabList" class="hpanel">
@@ -351,11 +351,19 @@ const LIST = [
  ]},
 ];
 
+const omIcon = c => c === 0 ? '☀️' : c <= 2 ? '\u{1F324}️' : c === 3 ? '☁️' : c <= 48 ? '\u{1F32B}️' : c <= 67 ? '\u{1F327}️' : c <= 77 ? '❄️' : c <= 82 ? '\u{1F326}️' : c <= 86 ? '❄️' : '⛈️';
+const omPhrase = c => c === 0 ? 'Clear' : c <= 2 ? 'Partly sunny' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorms';
+/* Extended outlook (days AccuWeather's 5-day plan doesn't reach): Open-Meteo, free, 16 days. */
+const outlook = L => fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lng}&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=16`)
+  .then(r => r.json()).then(j => { const d = j.daily || {}, out = {};
+    (d.time || []).forEach((t, i) => { if (d.temperature_2m_max[i] != null) out[t] = { date: t, hiF: d.temperature_2m_max[i], loF: d.temperature_2m_min[i], rain: d.precipitation_probability_max ? d.precipitation_probability_max[i] : null, code: d.weathercode[i], ext: true }; });
+    return out; }).catch(() => ({}));
 /* ---------- render days ---------- */
 function wxBox(day, fc){
   const L = LOCS[day.city];
   const f = fc && fc[day.city] && fc[day.city][day.date];
-  if (f) return `<div class="pk-wx">☀️ Day <b>${Math.round(f.hiF)}°</b> · 🌙 Night <b>${Math.round(f.loF)}°</b><span class="src">${esc(L.label)} · AccuWeather forecast</span></div>`;
+  if (f && !f.ext) return `<div class="pk-wx">☀️ Day <b>${Math.round(f.hiF)}°</b> · 🌙 Night <b>${Math.round(f.loF)}°</b><span class="src">${esc(L.label)} · AccuWeather forecast</span></div>`;
+  if (f) return `<div class="pk-wx">${omIcon(f.code)} Day <b>${Math.round(f.hiF)}°</b> · 🌙 Night <b>${Math.round(f.loF)}°</b><span class="src">${esc(L.label)} · extended outlook${f.rain != null ? ` · ${f.rain}% rain` : ''}</span></div>`;
   return `<div class="pk-wx">☀️ Day <b>${L.hi}°</b> · 🌙 Night <b>${L.lo}°</b><span class="src">${esc(L.label)} · typical late December</span></div>`;
 }
 function renderDays(fc){
@@ -381,10 +389,10 @@ renderDays(null);
   try {
     const get = L => db.functions.invoke('weather', { body: { lat: L.lat, lng: L.lng } })
       .then(r => (r.error || !r.data || r.data.error) ? null : r.data).catch(() => null);
-    const [seoul, bangkok, phuket] = await Promise.all([get(LOCS.seoul), get(LOCS.bangkok), get(LOCS.phuket)]);
-    const fc = {};
+    const [seoul, bangkok, phuket, oS, oB, oP] = await Promise.all([get(LOCS.seoul), get(LOCS.bangkok), get(LOCS.phuket), outlook(LOCS.seoul), outlook(LOCS.bangkok), outlook(LOCS.phuket)]);
+    const fc = {}, ext = { seoul: oS, bangkok: oB, phuket: oP };
     for (const [k, d] of Object.entries({ seoul, bangkok, phuket })) {
-      fc[k] = d ? Object.fromEntries((d.daily || []).filter(x => x.hiF != null).map(x => [x.date, x])) : {};
+      fc[k] = Object.assign({}, ext[k] || {}, d ? Object.fromEntries((d.daily || []).filter(x => x.hiF != null).map(x => [x.date, x])) : {});
     }
     renderDays(fc);
   } catch (e) { /* averages stay */ }
