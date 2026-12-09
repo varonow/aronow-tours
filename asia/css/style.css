@@ -162,7 +162,7 @@ footer a:hover{color:var(--gold-2)}
 .event-chev{flex-shrink:0;font-size:16px;color:var(--muted);transition:transform .3s}
 .event.open .event-chev{transform:rotate(180deg);color:var(--gold-ink)}
 .event-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.event.open .event-body{max-height:900px}
+.event.open .event-body{max-height:8000px}
 .event-inner{padding:2px 18px 18px 18px}
 .event-desc{font-size:14.5px;color:var(--text);line-height:1.75;padding-top:12px;border-top:1px solid var(--sand-dark)}
 .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-right:6px;white-space:nowrap}
