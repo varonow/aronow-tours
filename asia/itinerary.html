@@ -57,6 +57,17 @@
   body.print-summary .day-header{margin-bottom:4px!important}
 }
 </style>
+<style>
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(10,18,32,.94);display:none;align-items:center;justify-content:center;flex-direction:column;touch-action:pan-y}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:78vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff}
+#lb .lb-cap{color:#f3ead6;font-size:.95rem;margin-top:14px;letter-spacing:.04em}
+#lb .lb-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:28px;line-height:44px;text-align:center;cursor:pointer}
+#lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;background:rgba(255,255,255,.10);color:#fff;font-size:30px;border-radius:8px;cursor:pointer}
+#lb .lb-prev{left:8px}#lb .lb-next{right:8px}
+#lb .lb-hint{color:rgba(243,234,214,.6);font-size:.75rem;margin-top:6px}
+@media print{#lb{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -502,6 +513,25 @@ function printItin(mode){
 window.addEventListener('afterprint',function(){document.body.classList.remove('print-summary');});
 window.printItin = printItin;
 window.toggleEvent = toggleEvent; window.jump = jump;
+</script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Flyer viewer"><button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous">&#8249;</button><img alt=""><button class="lb-nav lb-next" aria-label="Next">&#8250;</button><div class="lb-cap"></div><div class="lb-hint">Tap outside the picture or ✕ to close · swipe for the next one</div></div>
+<script>
+(function(){
+ var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.lb-cap'),items=[],i=0,x0=null;
+ function show(k){i=(k+items.length)%items.length;im.src=items[i].href;cap.textContent=items[i].label+'  ·  '+(i+1)+' of '+items.length;}
+ function open(list,k){items=list;show(k);lb.classList.add('on');document.body.style.overflow='hidden';history.pushState({lb:1},'');}
+ function close(fromPop){if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.body.style.overflow='';im.src='';if(!fromPop&&history.state&&history.state.lb)history.back();}
+ document.addEventListener('click',function(e){var a=e.target.closest('.nye-fly a');if(!a)return;e.preventDefault();
+   var g=Array.prototype.slice.call(a.parentNode.querySelectorAll('a')).map(function(n){return{href:n.getAttribute('href'),label:(n.querySelector('span')||{}).textContent||''};});
+   open(g,Array.prototype.indexOf.call(a.parentNode.querySelectorAll('a'),a));});
+ lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-x')||e.target.classList.contains('lb-hint'))close();});
+ lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+ lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+ lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+ lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);});
+ window.addEventListener('popstate',function(){close(true);});
+})();
 </script>
 </body>
 </html>
