@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grenada">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gobble in Grenada — Weather</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Live forecast</div><h1>The Weather</h1><p class="sub">Mount Hartman Bay, Grenada. AccuWeather forecast, refreshed through the day.</p></div></header>
+
+<div id="wx"><section class="band band-white"><p class="loading">Checking the skies…</p></section></div>
+</main>
+<script type="module">
+import { start, db, esc, DAYS, THANKSGIVING, shortDate, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('weather.html');
+if (ctx) {
+const L = { lat: 12.006, lng: -61.751 };
+const CLIMATE = 'Late November is the tail end of Grenada’s rainy season: usually mid 80s by day and mid 70s at night, with quick passing showers, a steady breeze and warm water.';
+// AccuWeather through the hub's shared "weather" edge function (key kept server-side) for the first 5 days,
+// then Open-Meteo's free model as a labeled extended outlook, the same as the other trips.
+const F = c => Math.round(c * 9 / 5 + 32);
+const R = n => n == null ? '—' : Math.round(n);
+const icon = n => n <= 2 ? '☀️' : n <= 4 ? '🌤️' : n <= 6 ? '⛅' : n <= 8 ? '☁️' : n === 11 ? '🌫️' : n === 12 || n === 18 ? '🌧️' : n <= 14 ? '🌦️' : n <= 17 ? '⛈️' : n <= 29 ? '❄️' : n === 30 ? '🥵' : n === 32 ? '💨' : n <= 34 ? '🌙' : n <= 38 ? '☁️' : n <= 40 ? '🌦️' : n <= 42 ? '⛈️' : n <= 44 ? '❄️' : '🌤️';
+const wmo = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 82 ? '🌦️' : '⛈️';
+const sea = h => h < 0.5 ? 'Calm, easy water' : h < 1 ? 'A light swell' : h < 1.5 ? 'A moderate swell' : 'Rough today';
+const wx = document.getElementById('wx');
+try {
+  const [a, om, m] = await Promise.all([
+    db.functions.invoke('weather', { body: { lat: L.lat, lng: L.lng } }).then(r => { if (r.error || !r.data || r.data.error) throw new Error('weather'); return r.data; }),
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lng}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FGrenada&forecast_days=16`).then(r => r.json()).catch(() => null),
+    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${L.lat}&longitude=${L.lng}&daily=wave_height_max&hourly=sea_surface_temperature&timezone=America%2FGrenada&forecast_days=2`).then(r => r.json()).catch(() => null),
+  ]);
+  const aw = Object.fromEntries((a.daily || []).map(d => [d.date, d]));
+  const ext = {};
+  if (om && om.daily) om.daily.time.forEach((t, i) => ext[t] = { code: om.daily.weather_code[i], hi: om.daily.temperature_2m_max[i], lo: om.daily.temperature_2m_min[i], rain: om.daily.precipitation_probability_max[i] });
+  const c = a.current || {}, t = (a.daily || [])[0] || {};
+  const wv = m && m.daily ? (m.daily.wave_height_max || [])[0] : null;
+  const st = m && m.hourly ? (m.hourly.sea_surface_temperature || []).find(x => x != null) : null;
+  const head = `<div class="wx-row head"><div>Day</div><div class="c">Sky</div><div class="c">High</div><div class="c">Low</div><div class="c">Rain</div></div>`;
+  const row = iso => {
+    const label = shortDate(iso) + (iso === THANKSGIVING ? ' 🦃' : '');
+    const d = aw[iso], e = ext[iso];
+    if (d) return `<div class="wx-row"><div><div class="d">${esc(label)}</div></div><div class="c" style="font-size:28px" title="${esc(d.phrase)}">${icon(d.icon)}</div><div class="c"><b>${R(d.hiF)}°</b></div><div class="c">${R(d.loF)}°</div><div class="c">${d.rain ?? '—'}%</div></div>`;
+    if (e) return `<div class="wx-row"><div><div class="d">${esc(label)}</div><div class="a">Extended outlook</div></div><div class="c" style="font-size:28px">${wmo(e.code)}</div><div class="c"><b>${R(e.hi)}°</b></div><div class="c">${R(e.lo)}°</div><div class="c">${e.rain ?? '—'}%</div></div>`;
+    return `<div class="wx-row far"><div><div class="d">${esc(label)}</div></div><div class="c">Too far out</div></div>`;
+  };
+  wx.innerHTML = `<section class="band band-white"><div class="wrap narrow"><h2 class="sec-title" style="text-align:center;margin-bottom:18px">Right now in Grenada</h2>
+      <div class="wx-city"><div class="label">Mount Hartman Bay</div><div class="ic">${icon(c.icon)}</div><div class="deg">${R(c.tempF)}°</div>
+      <p>${esc(c.text || '')}${c.feelsF != null ? ` &middot; feels like ${R(c.feelsF)}°` : ''}</p><p>High ${R(t.hiF)}° &middot; Low ${R(t.loF)}° &middot; rain ${t.rain ?? '—'}%</p></div></div></section>
+    ${st != null || wv != null ? `<section class="band band-mint"><div class="wrap narrow"><h2 class="sec-title" style="text-align:center">The water today</h2>
+      <div class="wx-two">${st != null ? `<div><b>${F(st)}°F</b>Sea temperature</div>` : ''}${wv != null ? `<div><b>${sea(wv).split(',')[0]}</b>Out at sea. Our bay is sheltered.</div>` : ''}</div></div></section>` : ''}
+    <section class="band band-cream"><div class="wrap narrow"><div class="eyebrow">November 21 – 28</div><h2 class="sec-title">Our week</h2>
+      ${head}${DAYS.map(row).join('')}
+      <p class="muted" style="margin-top:14px">The first five days come from AccuWeather; days further out are a rougher extended outlook. Our dates fill in once they are about two weeks away. ${CLIMATE}</p>
+      <p class="muted" style="margin-top:8px;text-align:center">Forecast by <a href="${esc(a.link || 'https://www.accuweather.com')}" target="_blank" rel="noopener">AccuWeather</a></p></div></section>`;
+} catch (e) {
+  wx.innerHTML = `<section class="band band-white"><div class="wrap narrow" style="text-align:center"><p style="font-size:54px">🌤️</p><p class="lede">The live forecast is not available right now. Please check back soon.</p><p>${CLIMATE}</p></div></section>`;
+}
+}
+</script>
+</body>
+</html>

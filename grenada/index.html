@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grenada">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gobble in Grenada — Home</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="hero">
+  <img class="hero-logo" src="images/logo.png" alt="Gobble in Grenada">
+  <p class="hero-welcome" id="welcome"></p>
+  <div class="count" id="count"></div>
+  <p class="hero-until">until we land in Grenada on Sunday, November 21</p>
+</header>
+
+<section class="band band-white"><div class="wrap">
+  <div class="eyebrow">Thanksgiving 2027</div>
+  <h2 class="sec-title" style="margin-bottom:20px">The week at a glance</h2>
+  <div class="strip" id="glance"></div>
+</div></section>
+
+<figure class="photo"><img src="images/beach-house.jpg" alt="The Beach House and our private white-sand beach on Mount Hartman Bay" loading="lazy"><figcaption>The Beach House and our own beach</figcaption></figure>
+
+<section class="band band-cream"><div class="wrap">
+  <div class="eyebrow">Everything for the trip</div>
+  <h2 class="sec-title" style="margin-bottom:20px">Explore</h2>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+</main>
+<script type="module">
+import { start, esc, names, roomName, FOOTER } from './js/app.js?v=1';
+import { NAV_ITEMS } from './js/nav.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('index.html');
+if (ctx) {
+  const first = ctx.me ? ctx.me.short : '';
+  document.getElementById('welcome').textContent = first ? `Welcome, ${first}` : 'Welcome';
+
+  // Count down to midnight in Grenada on arrival day.
+  const target = new Date('2027-11-21T00:00:00-04:00').getTime();
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = Math.max(0, target - Date.now());
+    document.getElementById('count').innerHTML =
+      `<div><b>${Math.floor(d / 864e5)}</b><span>Days</span></div>` +
+      `<div><b>${pad(Math.floor(d % 864e5 / 36e5))}</b><span>Hours</span></div>` +
+      `<div><b>${pad(Math.floor(d % 36e5 / 6e4))}</b><span>Min</span></div>` +
+      `<div><b>${pad(Math.floor(d % 6e4 / 1e3))}</b><span>Sec</span></div>`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  // Your room (and your children's rooms), from the room plan.
+  const mineRooms = {};
+  [ctx.me, ...ctx.kids].filter(Boolean).forEach(p => (p.rooms || []).forEach(c => (mineRooms[c] = mineRooms[c] || []).push(p)));
+  const roomLines = Object.keys(mineRooms).sort((a, b) => a - b).map(c => {
+    const who = ctx.people.filter(p => (p.rooms || []).includes(c)).map(p => p.short);
+    return `<div class="sm"><b>${esc(roomName(c))}</b> &middot; ${esc(names(who))}</div>`;
+  }).join('');
+
+  document.getElementById('glance').innerHTML = `
+    <a href="estate.html"><h3><span>🌴</span>Where we stay</h3>
+      <div class="big">Mount Hartman Bay Estate</div>
+      <div class="sm">A private seven-acre peninsula in Lance aux Épines. All 16 rooms, three houses, three pools and the beach are just for us.</div></a>
+    <a href="rooms.html"><h3><span>🛏️</span>${Object.keys(mineRooms).length > 1 ? 'Your family’s rooms' : 'Your room'}</h3>
+      ${roomLines || '<div class="sm">See who is staying where.</div>'}</a>
+    <a href="itinerary.html"><h3><span>🦃</span>Thanksgiving dinner</h3>
+      <div class="big">Thursday, November 25</div>
+      <div class="sm">The whole family around one table. The rest of the week fills in as plans are made.</div></a>
+    <a href="flights.html"><h3><span>✈️</span>Getting there</h3>
+      <div class="big">November 21 – 28, 2027</div>
+      <div class="sm">The estate team meets every flight at Maurice Bishop International (GND), 15 minutes away.</div></a>`;
+
+  document.getElementById('tiles').innerHTML = NAV_ITEMS.filter(n => n.href !== 'index.html').map(n =>
+    `<a class="tile" href="${n.href}"><span class="em">${n.icon}</span><span class="tl">${esc(n.label)}</span><span class="td">${esc(n.desc)}</span></a>`).join('');
+}
+</script>
+</body>
+</html>

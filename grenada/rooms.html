@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grenada">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gobble in Grenada — Rooms</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Mount Hartman Bay Estate</div><h1>Rooms</h1><p class="sub">Everyone can see who is staying where. The details of a room show only for your own room and your children’s.</p></div></header>
+
+<figure class="photo"><a href="images/estate-map.jpg" target="_blank" rel="noopener"><img src="images/estate-map.jpg" alt="Aerial photo of the estate with the room numbers marked on each house" style="max-height:none"></a><figcaption>The estate from above, with the room numbers on each house. Tap the photo to open it larger.</figcaption></figure>
+<section class="band band-white"><div class="wrap narrow"><div id="main"><p class="loading">Loading rooms…</p></div></div></section>
+<section class="band band-mint"><div class="wrap narrow"><div id="beach"></div></div></section>
+<section class="band band-cream"><div class="wrap narrow"><div id="bay"></div></div></section>
+</main>
+<script type="module">
+import { start, db, esc, names, ROOMS, HOUSES, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('rooms.html');
+if (ctx) {
+  const { data: details } = await db.from('grn_rooms').select('*').order('sort');
+  const det = Object.fromEntries((details || []).map(r => [r.code, r]));
+  const mine = new Set([ctx.me, ...ctx.kids].filter(Boolean).flatMap(p => p.rooms || []));
+  const detail = code => {
+    const r = det[code]; if (!r) return '';
+    const rows = [['Where', r.level], ['Bed', r.bed], ['Sleeps', r.sleeps ? 'Up to ' + r.sleeps : ''], ['Features', (r.features || []).join(' · ')]].filter(x => x[1]);
+    return `<div class="room-detail"><p>${esc(r.description || '')}</p><dl class="kv">${rows.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>`;
+  };
+  const room = R => {
+    const ppl = ctx.people.filter(p => (p.rooms || []).includes(R.code));
+    const own = ctx.me && ppl.some(p => p.id === ctx.me.id);
+    const isMine = mine.has(R.code);
+    const body = !ppl.length ? '' : (isMine && !ctx.isAdmin) || (ctx.isAdmin && own) ? detail(R.code)
+      : ctx.isAdmin ? `<details class="room-more"><summary>Show room details</summary>${detail(R.code)}</details>` : '';
+    return `<div class="room ${ppl.length ? '' : 'empty'}"><div class="room-code">${esc(R.code)}</div>
+      <div class="room-name">${esc(R.name)}</div>
+      <div><div class="room-who">${ppl.length ? esc(names(ppl.map(p => p.name))) : 'Free for now'}</div>
+      ${isMine ? `<div class="room-mine">${own ? 'Your room' : 'Your children’s room'}</div>` : ''}</div>${body}</div>`;
+  };
+  const SUB = { main: 'Rooms 1 to 9, around the Great Room and the big infinity pool', beach: 'Rooms 10 to 13, right on the sand with its own pool', bay: 'Rooms 14 to 16, upstairs with their own entrance' };
+  for (const k of ['main', 'beach', 'bay']) {
+    const H = HOUSES[k];
+    document.getElementById(k).innerHTML = `<div class="house-head"><span>${H.icon}</span><h2 class="sec-title" style="margin:0">${esc(H.label)}</h2></div><p class="sec-sub">${SUB[k]}</p>` +
+      ROOMS.filter(r => r.house === k).map(room).join('');
+  }
+}
+</script>
+</body>
+</html>

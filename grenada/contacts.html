@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grenada">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gobble in Grenada — Contacts</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Who to call</div><h1>Contacts</h1><p class="sub">Tap a phone number to call, or an email address to write.</p></div></header>
+
+<section class="band band-cream"><div class="wrap narrow" id="list"><p class="loading">Loading…</p></div></section>
+</main>
+<script type="module">
+import { start, esc, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('contacts.html');
+if (ctx) {
+  const E = ctx.trip.estate || {};
+  const tel = n => n.replace(/[^+\d]/g, '');
+  const card = c => `<div class="card"><div class="meta">${esc(c.role || '')}</div><h3>${esc(c.name)}</h3>
+    ${c.note ? `<p>${esc(c.note)}</p>` : ''}
+    <div class="btns">
+      ${c.phone ? `<a class="btn small" href="tel:${esc(tel(c.phone))}">📞 ${esc(c.phone)}</a>` : ''}
+      ${c.whatsapp ? `<a class="btn small" href="https://wa.me/${esc(tel(c.whatsapp).replace('+', ''))}" target="_blank" rel="noopener">💬 WhatsApp</a>` : ''}
+      ${c.email ? `<a class="btn ghost small" href="mailto:${esc(c.email)}">✉️ Email ${esc(c.name.split(' ')[0])}</a>` : ''}</div>
+    ${c.email ? `<p class="em-line">${esc(c.email)}</p>` : ''}</div>`;
+  document.getElementById('list').innerHTML = `<h2 class="sec-title" style="margin-bottom:16px">At the estate</h2>` + (ctx.trip.contacts || []).map(card).join('') +
+    `<h2 class="sec-title" style="margin:30px 0 16px">The address</h2><div class="card"><h3>${esc(E.name || '')}</h3><p>${esc(E.address || '')}</p>
+     <div class="btns"><a class="btn ghost small" href="https://maps.google.com/?q=${encodeURIComponent('Mount Hartman Bay Estate, Grenada')}" target="_blank" rel="noopener">🗺️ Open in Maps</a></div></div>`;
+}
+</script>
+</body>
+</html>

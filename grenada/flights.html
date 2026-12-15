@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grenada">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gobble in Grenada — Flights</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">Getting there and back</div><h1>Flights</h1><p class="sub">Arrive Sunday, November 21. Fly home Sunday, November 28.</p></div></header>
+
+<section class="band band-white"><div class="wrap narrow">
+  <div class="card"><div class="meta">Our airport</div><h3>✈️ Maurice Bishop International (GND)</h3>
+    <p>Grenada’s airport is about 15 minutes from the estate. The estate team meets every flight and takes everyone and their luggage to the house, and back again on the way home. There are daily flights from New York (JFK) and Miami.</p></div>
+</div></section>
+<section class="band band-cream"><div class="wrap narrow" id="list"><p class="loading">Loading…</p></div></section>
+</main>
+<script type="module">
+import { start, esc, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('flights.html');
+if (ctx) {
+  const flights = ctx.trip.flights || [];
+  document.getElementById('list').innerHTML = flights.length ? flights.map(f => `<div class="card"><div class="meta">${esc(f.date || '')}</div><h3>${esc(f.title || '')}</h3><p>${esc(f.who || '')}</p></div>`).join('')
+    : `<h2 class="sec-title">Our flights</h2><p class="lede muted">Nothing booked yet. As each family books, the flights will show up here.</p>`;
+}
+</script>
+</body>
+</html>

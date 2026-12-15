@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- pwa-head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Grenada">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gobble in Grenada — Itinerary</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<main>
+<header class="page-head"><div class="wrap"><div class="eyebrow">November 21 – 28, 2027</div><h1>Itinerary</h1><p class="sub">Tap a day. The plans will fill in as the week takes shape.</p></div></header>
+
+<div class="daytabs" id="tabs"></div>
+<section class="band-white" style="padding-bottom:40px"><div class="daywrap" id="day"></div></section>
+</main>
+<script type="module">
+import { start, esc, DAYS, THANKSGIVING, longDate, dayNum, dow, islandToday, FOOTER } from './js/app.js?v=1';
+document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
+const ctx = await start('itinerary.html');
+if (ctx) {
+  const NOTES = {
+    '2027-11-21': { title: 'Arrival day', text: 'The estate team meets every flight at Maurice Bishop International (GND) and brings everyone the 15 minutes to the estate.' },
+    '2027-11-25': { title: 'Thanksgiving', text: 'Thanksgiving dinner with the whole family.' },
+    '2027-11-28': { title: 'Going home', text: 'Transfers back to the airport for every flight.' },
+  };
+  const tabs = document.getElementById('tabs'), box = document.getElementById('day');
+  tabs.innerHTML = DAYS.map(d => `<button class="dtab ${d === THANKSGIVING ? 'tg-day' : ''}" data-d="${d}">${d === THANKSGIVING ? '🦃' : dow(d)}<b>${dayNum(d)}</b></button>`).join('');
+  function show(iso) {
+    tabs.querySelectorAll('.dtab').forEach(b => b.classList.toggle('on', b.dataset.d === iso));
+    const n = NOTES[iso];
+    box.innerHTML = `<div class="day-head"><div class="where">🌴 Mount Hartman Bay</div><h2>${esc(n ? n.title : longDate(iso).split(',')[0])}</h2><div class="date">${esc(longDate(iso))}</div></div>
+      ${n ? `<div class="ev"><div class="ev-time"></div><div><p>${esc(n.text)}</p></div></div>` : ''}
+      <div class="ev open-day">Plans for this day to come.</div>`;
+    history.replaceState(null, '', '#' + iso);
+  }
+  tabs.addEventListener('click', e => { const b = e.target.closest('.dtab'); if (b) { show(b.dataset.d); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+  const h = location.hash.slice(1), today = islandToday();
+  show(DAYS.includes(h) ? h : DAYS.includes(today) ? today : DAYS[0]);
+}
+</script>
+</body>
+</html>
