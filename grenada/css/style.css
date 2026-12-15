@@ -235,3 +235,6 @@ details.room-more summary{font-family:Jost,sans-serif;font-weight:600;font-size:
 .dtab.tg-day.on{background:var(--head)}
 .dtab.on{background:var(--acc-ink);border-color:var(--acc-ink)}
 .em-line{font-size:16px;margin-top:8px;overflow-wrap:anywhere;opacity:.85}
+.room-fig{margin:0 0 12px}
+.room-photo{width:100%;aspect-ratio:16/10;object-fit:cover;border:3px solid var(--white)}
+.room-fig figcaption{font-family:Jost,sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;margin-top:6px;color:var(--acc-ink)}

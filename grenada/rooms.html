@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex">
 <title>Gobble in Grenada — Rooms</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <main>
@@ -25,7 +25,7 @@
 <section class="band band-cream"><div class="wrap narrow"><div id="bay"></div></div></section>
 </main>
 <script type="module">
-import { start, db, esc, names, ROOMS, HOUSES, FOOTER } from './js/app.js?v=1';
+import { start, db, esc, names, ROOMS, HOUSES, FOOTER } from './js/app.js?v=2';
 document.querySelector('main').insertAdjacentHTML('afterend', FOOTER);
 const ctx = await start('rooms.html');
 if (ctx) {
@@ -35,13 +35,14 @@ if (ctx) {
   const detail = code => {
     const r = det[code]; if (!r) return '';
     const rows = [['Where', r.level], ['Bed', r.bed], ['Sleeps', r.sleeps ? 'Up to ' + r.sleeps : ''], ['Features', (r.features || []).join(' · ')]].filter(x => x[1]);
-    return `<div class="room-detail"><p>${esc(r.description || '')}</p><dl class="kv">${rows.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>`;
+    const R = ROOMS.find(x => x.code === code) || {};
+    return `<div class="room-detail"><figure class="room-fig"><a href="images/rooms/${esc(code)}.jpg" target="_blank" rel="noopener"><img class="room-photo" src="images/rooms/${esc(code)}.jpg" alt="${esc(R.photo || R.name || '')}" loading="lazy"></a><figcaption>${esc(R.photo || '')}</figcaption></figure><p>${esc(r.description || '')}</p><dl class="kv">${rows.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>`;
   };
   const room = R => {
     const ppl = ctx.people.filter(p => (p.rooms || []).includes(R.code));
     const own = ctx.me && ppl.some(p => p.id === ctx.me.id);
     const isMine = mine.has(R.code);
-    const body = !ppl.length ? '' : (isMine && !ctx.isAdmin) || (ctx.isAdmin && own) ? detail(R.code)
+    const body = !ppl.length ? (ctx.isAdmin ? `<details class="room-more"><summary>Show room details</summary>${detail(R.code)}</details>` : '') : (isMine && !ctx.isAdmin) || (ctx.isAdmin && own) ? detail(R.code)
       : ctx.isAdmin ? `<details class="room-more"><summary>Show room details</summary>${detail(R.code)}</details>` : '';
     return `<div class="room ${ppl.length ? '' : 'empty'}"><div class="room-code">${esc(R.code)}</div>
       <div class="room-name">${esc(R.name)}</div>
