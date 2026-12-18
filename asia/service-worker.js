@@ -1,4 +1,4 @@
-const CACHE = 'asia-v15';
+const CACHE = 'asia-v16';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('asia-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
