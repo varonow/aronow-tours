@@ -1,7 +1,7 @@
 import { getCurrentUser, signOut } from './supabase.js';
 
 export const NAV_ITEMS = [
-  { label: 'Home', desc: 'Countdown & overview', href: 'index.html', icon: '\u{1F3E0}' },
+  { label: 'Today', desc: 'What we are doing today', href: 'index.html', icon: '\u{1F3E0}' },
   { label: 'Flights', desc: 'All four flights', href: 'index.html#flights', icon: '\u2708\uFE0F' },
   { label: 'Itinerary', desc: 'Day by day, all three cities', href: 'itinerary.html', icon: '\u{1F5D3}\uFE0F' },
   { label: 'Hotels', desc: 'Where we stay each night', href: 'hotels.html', icon: '\u{1F3E8}' },

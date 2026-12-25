@@ -343,3 +343,24 @@ a.drawer-hub{text-decoration:none;color:rgba(255,255,255,.8);margin-bottom:6px}
 .b-tabs{justify-content:flex-start}
 .b-tabs .hotel-tab:first-child{margin-left:auto}
 .b-tabs .hotel-tab:last-child{margin-right:auto}
+
+/* today panel */
+.today{max-width:840px;margin:0 auto;padding:18px 16px 34px}
+.today[hidden]{display:none}
+.td-bar{display:flex;align-items:center;gap:10px}
+.td-arrow{flex-shrink:0;width:48px;height:48px;border-radius:50%;border:1px solid var(--sand-dark);background:var(--paper);color:var(--navy);font-size:28px;line-height:1;cursor:pointer}
+.td-arrow:disabled{opacity:.3;cursor:default}
+.td-head{flex:1;text-align:center}
+.td-rel{font-size:13px;font-weight:700;color:var(--gold-ink)}
+.td-date{font-size:17px;font-weight:700;color:var(--navy);margin-top:2px}
+.td-title{font-family:'Playfair Display',serif;font-size:1.5rem;line-height:1.2;color:var(--navy);text-align:center;margin:12px 0 16px}
+.td-foot{display:flex;justify-content:center;gap:26px;margin-top:16px}
+.td-link{font:700 15px 'Lato',sans-serif;color:var(--gold-ink);background:none;border:0;padding:12px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.today .event-time{font-size:15px}
+.today .event-desc{font-size:16px;line-height:1.65}
+.today .event-info,.today .event-conf{font-size:14.5px}
+.event.is-now{border:2px solid var(--gold)}
+.event.is-done .event-time,.event.is-done .event-title{opacity:.55}
+.now-tag{display:inline-block;margin-left:9px;padding:3px 9px;border-radius:20px;background:var(--navy);color:var(--gold-soft);font:700 12px 'Lato',sans-serif;vertical-align:middle}
+.is-next .now-tag{background:var(--gold-soft);color:var(--navy)}
+@media print{.now-tag{display:none!important}.event.is-done .event-time,.event.is-done .event-title{opacity:1}}

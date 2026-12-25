@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Asia Adventure — Itinerary</title>
 <link rel="icon" type="image/png" href="images/logo.png">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 <style>.nye-fly{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0 4px}.nye-fly a{display:block;text-decoration:none;color:inherit;font-size:.72rem;text-align:center;line-height:1.3}.nye-fly img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(0,0,0,.1);display:block;margin-bottom:5px}</style>
 <style>
 .print-btns{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -497,7 +497,7 @@ Then the easiest walk home to your villa there is.</div><div class="event-info">
 
 <script type="module">
   import { requireAuth, getCurrentUser, signOut } from './js/supabase.js';
-  import { renderNav } from './js/nav.js?v=5';
+  import { renderNav } from './js/nav.js?v=6';
 
   await requireAuth();
   renderNav('itinerary.html');
@@ -525,6 +525,14 @@ function printItin(mode){
 window.addEventListener('afterprint',function(){document.body.classList.remove('print-summary');});
 window.printItin = printItin;
 window.toggleEvent = toggleEvent; window.jump = jump;
+
+/* Open on today's plan. A link to a particular day still goes to that day. */
+import('./js/today.js?v=1').then(function(m){
+  var t=m.dayIndex(), on=m.tripIsOn(t), day=on&&document.getElementById('d'+t);
+  if(day) m.markNow(day);
+  var go=document.getElementById(location.hash.slice(1))||day;
+  if(go) setTimeout(function(){go.scrollIntoView({behavior:'instant',block:'start'});},60);
+}).catch(function(){});
 </script>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Flyer viewer"><button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous">&#8249;</button><img alt=""><button class="lb-nav lb-next" aria-label="Next">&#8250;</button><div class="lb-cap"></div><div class="lb-hint">Tap outside the picture or ✕ to close · swipe for the next one</div></div>
 <script>
